@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" role="img" aria-labelledby="title desc">
+  <title id="title">Die acht Phasen des PCB-Designs</title>
+  <desc id="desc">Oben von links nach rechts von den Anforderungen zur Simulation. Unten von rechts nach links vom Layout zur Inbetriebnahme. Änderungen öffnen betroffene Prüfungen erneut.</desc>
+  <style>
+    text {font-family:"Segoe UI",Arial,sans-serif;fill:#12383d}
+    .nr {font-family:Consolas,monospace;font-size:20px;fill:#097365;font-weight:700}
+    .name {font-size:25px;font-weight:700}
+    .note {font-size:20px;fill:#3a5c5f}
+    .card {fill:#fff;stroke:#c5dcda;stroke-width:1.5}
+    .edge {fill:none;stroke:#267c72;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="1200" height="392" rx="20" fill="#edf5f3"/>
+  <g class="card">
+    <rect x="28" y="26" width="253" height="120" rx="14"/>
+    <rect x="325" y="26" width="253" height="120" rx="14"/>
+    <rect x="622" y="26" width="253" height="120" rx="14"/>
+    <rect x="919" y="26" width="253" height="120" rx="14"/>
+    <rect x="919" y="190" width="253" height="120" rx="14"/>
+    <rect x="622" y="190" width="253" height="120" rx="14"/>
+    <rect x="325" y="190" width="253" height="120" rx="14"/>
+    <rect x="28" y="190" width="253" height="120" rx="14" style="fill:#103c40;stroke:#103c40"/>
+  </g>
+  <g class="edge">
+    <path d="M291 86h24m-9-9 9 9-9 9M588 86h24m-9-9 9 9-9 9M885 86h24m-9-9 9 9-9 9"/>
+    <path d="M1046 156v24m-9-9 9 9 9-9"/>
+    <path d="M909 250h-24m9-9-9 9 9 9M612 250h-24m9-9-9 9 9 9M315 250h-24m9-9-9 9 9 9"/>
+  </g>
+  <g transform="translate(47 57)">
+    <text class="nr">01</text><text class="name" y="36">Anforderungen</text><text class="note" y="66">Ziele und Grenzen</text>
+  </g>
+  <g transform="translate(344 57)">
+    <text class="nr">02</text><text class="name" y="36">Bauteile</text><text class="note" y="66">Daten und Preise</text>
+  </g>
+  <g transform="translate(641 57)">
+    <text class="nr">03</text><text class="name" y="36">Schaltplan</text><text class="note" y="66">Pins und Netze</text>
+  </g>
+  <g transform="translate(938 57)">
+    <text class="nr">04</text><text class="name" y="36">Simulation</text><text class="note" y="66">Grenzfälle prüfen</text>
+  </g>
+  <g transform="translate(938 221)">
+    <text class="nr">05</text><text class="name" y="36">Layout</text><text class="note" y="66">Routing und Einbau</text>
+  </g>
+  <g transform="translate(641 221)">
+    <text class="nr">06</text><text class="name" y="36">Designprüfung</text><text class="note" y="66">Regeln und Passung</text>
+  </g>
+  <g transform="translate(344 221)">
+    <text class="nr">07</text><text class="name" y="36">Fertigung</text><text class="note" y="66">Platine und Montage</text>
+  </g>
+  <g transform="translate(47 221)">
+    <text class="nr" style="fill:#ffc578">08</text><text class="name" y="36" style="fill:#fff">Inbetriebnahme</text><text class="note" y="66" style="fill:#bcece1">Prototyp testen</text>
+  </g>
+  <path class="edge" d="M55 343a13 13 0 1 0 1 17m-1-17v-10m0 10H45"/>
+  <text x="82" y="359" font-size="23" font-weight="600">Bei Änderungen zurück zum betroffenen Schritt und erneut prüfen.</text>
+</svg>
