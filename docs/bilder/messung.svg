@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="318" viewBox="0 0 1120 318" role="img" aria-labelledby="title desc">
-  <title id="title">Messwerte mit Unsicherheit</title>
-  <desc id="desc">Fiktive Messung einer Versorgung. Der erlaubte Bereich von 3,20 bis 3,40 Volt ist hervorgehoben. Das erste Intervall liegt ganz darin, das zweite schneidet die Untergrenze und das dritte liegt darunter.</desc>
+  <title id="title">How uncertainty affects a voltage test</title>
+  <desc id="desc">The shaded area shows the allowed range from 3.20 to 3.40 volts. The first example fits inside it, the second crosses the lower limit, and the third falls below it.</desc>
   <style>
     text {font-family:"Segoe UI",Arial,sans-serif;font-size:24px;fill:#173d42}
     .title {font-size:21px;font-weight:600;fill:#46666b}
@@ -13,12 +13,12 @@
   <rect x="480" y="58" width="320" height="196" rx="4" fill="#ccece3"/>
   <path d="M480 58V254M800 58V254" stroke="#258578" stroke-width="2" stroke-dasharray="5 5"/>
   <path d="M320 95H880M320 156H880M320 217H880M320 259H880" stroke="#b6ccc8" stroke-width="1.5"/>
-  <text class="title" x="36" y="40">Messwert ± Unsicherheit</text>
-  <text class="title" x="640" y="40" text-anchor="middle">Sollbereich</text>
-  <text class="title" x="916" y="40">Ergebnis</text>
-  <text class="val" x="36" y="103">3,30 ± 0,01 V</text>
-  <text class="val" x="36" y="164">3,21 ± 0,02 V</text>
-  <text class="val" x="36" y="225">3,16 ± 0,01 V</text>
+  <text class="title" x="36" y="40">Reading ± uncertainty</text>
+  <text class="title" x="640" y="40" text-anchor="middle">Allowed range</text>
+  <text class="title" x="916" y="40">Result</text>
+  <text class="val" x="36" y="103">3.30 ± 0.01 V</text>
+  <text class="val" x="36" y="164">3.21 ± 0.02 V</text>
+  <text class="val" x="36" y="225">3.16 ± 0.01 V</text>
   <g class="line">
     <path stroke="#07685a" d="M624 95H656M624 84V106M656 84V106"/>
     <path stroke="#995900" d="M464 156H528M464 145V167M528 145V167"/>
@@ -27,11 +27,11 @@
   <circle cx="640" cy="95" r="8" fill="#07685a"/>
   <circle cx="496" cy="156" r="8" fill="#995900"/>
   <circle cx="416" cy="217" r="8" fill="#aa3434"/>
-  <text class="result" x="916" y="103" style="fill:#07685a">Bestanden</text>
-  <text class="result" x="916" y="164" style="fill:#995900">Offen</text>
-  <text class="result" x="916" y="225" style="fill:#aa3434">Fehler</text>
-  <text class="axis" x="320" y="291">3,10 V</text>
-  <text class="axis" x="480" y="291">3,20 V</text>
-  <text class="axis" x="640" y="291">3,30 V</text>
-  <text class="axis" x="800" y="291">3,40 V</text>
+  <text class="result" x="916" y="103" style="fill:#07685a">Pass</text>
+  <text class="result" x="916" y="164" style="fill:#995900">Open</text>
+  <text class="result" x="916" y="225" style="fill:#aa3434">Fail</text>
+  <text class="axis" x="320" y="291">3.10 V</text>
+  <text class="axis" x="480" y="291">3.20 V</text>
+  <text class="axis" x="640" y="291">3.30 V</text>
+  <text class="axis" x="800" y="291">3.40 V</text>
 </svg>

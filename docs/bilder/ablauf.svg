@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" role="img" aria-labelledby="title desc">
-  <title id="title">Die acht Phasen des PCB-Designs</title>
-  <desc id="desc">Oben von links nach rechts von den Anforderungen zur Simulation. Unten von rechts nach links vom Layout zur Inbetriebnahme. Änderungen öffnen betroffene Prüfungen erneut.</desc>
+  <title id="title">The eight steps of PCB design</title>
+  <desc id="desc">Follow the top row from left to right, from requirements to simulation. Then follow the bottom row from right to left, from layout to prototype testing. Repeat affected checks after a change.</desc>
   <style>
     text {font-family:"Segoe UI",Arial,sans-serif;fill:#12383d}
     .nr {font-family:Consolas,monospace;font-size:20px;fill:#097365;font-weight:700}
@@ -26,29 +26,29 @@
     <path d="M909 250h-24m9-9-9 9 9 9M612 250h-24m9-9-9 9 9 9M315 250h-24m9-9-9 9 9 9"/>
   </g>
   <g transform="translate(47 57)">
-    <text class="nr">01</text><text class="name" y="36">Anforderungen</text><text class="note" y="66">Ziele und Grenzen</text>
+    <text class="nr">01</text><text class="name" y="36">Requirements</text><text class="note" y="66">Set goals and limits</text>
   </g>
   <g transform="translate(344 57)">
-    <text class="nr">02</text><text class="name" y="36">Bauteile</text><text class="note" y="66">Daten und Preise</text>
+    <text class="nr">02</text><text class="name" y="36">Parts</text><text class="note" y="66">Check fit and cost</text>
   </g>
   <g transform="translate(641 57)">
-    <text class="nr">03</text><text class="name" y="36">Schaltplan</text><text class="note" y="66">Pins und Netze</text>
+    <text class="nr">03</text><text class="name" y="36">Schematic</text><text class="note" y="66">Connect the pins</text>
   </g>
   <g transform="translate(938 57)">
-    <text class="nr">04</text><text class="name" y="36">Simulation</text><text class="note" y="66">Grenzfälle prüfen</text>
+    <text class="nr">04</text><text class="name" y="36">Simulation</text><text class="note" y="66">Test the limits</text>
   </g>
   <g transform="translate(938 221)">
-    <text class="nr">05</text><text class="name" y="36">Layout</text><text class="note" y="66">Routing und Einbau</text>
+    <text class="nr">05</text><text class="name" y="36">Layout</text><text class="note" y="66">Route the tracks</text>
   </g>
   <g transform="translate(641 221)">
-    <text class="nr">06</text><text class="name" y="36">Designprüfung</text><text class="note" y="66">Regeln und Passung</text>
+    <text class="nr">06</text><text class="name" y="36">Design review</text><text class="note" y="66">Check pins and fit</text>
   </g>
   <g transform="translate(344 221)">
-    <text class="nr">07</text><text class="name" y="36">Fertigung</text><text class="note" y="66">Platine und Montage</text>
+    <text class="nr">07</text><text class="name" y="36">Manufacturing</text><text class="note" y="66">Prepare build files</text>
   </g>
   <g transform="translate(47 221)">
-    <text class="nr" style="fill:#ffc578">08</text><text class="name" y="36" style="fill:#fff">Inbetriebnahme</text><text class="note" y="66" style="fill:#bcece1">Prototyp testen</text>
+    <text class="nr" style="fill:#ffc578">08</text><text class="name" y="36" style="fill:#fff">Prototype test</text><text class="note" y="66" style="fill:#bcece1">Measure and compare</text>
   </g>
   <path class="edge" d="M55 343a13 13 0 1 0 1 17m-1-17v-10m0 10H45"/>
-  <text x="82" y="359" font-size="23" font-weight="600">Bei Änderungen zurück zum betroffenen Schritt und erneut prüfen.</text>
+  <text x="82" y="359" font-size="23" font-weight="600">After a change, go back to the first step it affects and repeat the checks.</text>
 </svg>
