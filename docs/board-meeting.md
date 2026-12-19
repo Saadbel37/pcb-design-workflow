@@ -1,10 +1,10 @@
 # Board Meeting: one result, one decision
 
-[Install all 14 Copilot skills](../README.md#start-with-copilot) together. Start with `/board-meeting`, call a specialist directly or keep using `/pcb-design-workflow` and `/pcb-bauteilauswahl`. The same review rule applies to each entry. You can work in English or German.
+[Install all 14 skills](../README.md#install-the-skills) together for any AI coding agent that supports the open [Agent Skills format](https://agentskills.io/specification). Start with `/board-meeting` or ask your agent to use the `board-meeting` skill by name. You can also call a specialist directly or keep using `/pcb-design-workflow` and `/pcb-bauteilauswahl`. The same review rule applies in English and German.
 
 ## Who does what
 
-The [coordinator](../skills/board-meeting/SKILL.md) selects only the instructions needed for the current decision. These are native skills, not separate services or eleven agents running in parallel. `/paper-trace` keeps engineering records up to date across all eight phases.
+The [coordinator](../skills/board-meeting/SKILL.md) selects only the instructions needed for the current decision. The specialists are skills your agent reads, not separate services or eleven agents running in parallel. `/paper-trace` keeps engineering records up to date across all eight phases.
 
 ![The coordinator connects 11 specialists to five shared references. Two built-in mechanisms stop work for approval and record decisions and revisions.](diagrams/architecture.svg)
 
@@ -40,7 +40,7 @@ Use `/part-scout` for the [part comparison](guide.md#2-choose-parts-that-fit-the
 
 ## What your answer authorizes
 
-Copilot stops after **one reviewable result**, even in the middle of a phase. It shows the revision, result, evidence, file location where applicable, uncertainty and one proposed next step.
+Your agent stops after **one reviewable result**, even in the middle of a phase. It shows the revision, result, evidence, file location where applicable, uncertainty and one proposed next step.
 
 ![Only an explicit OK permits the named next step. Edits return for review, rejection stops progress, pause saves the review, and a technical answer leaves approval pending.](diagrams/approval.svg)
 
@@ -52,6 +52,6 @@ Copilot stops after **one reviewable result**, even in the middle of a phase. It
 
 ## What carries forward
 
-The [evidence trail](guide.md#trace-a-requirement-through-the-project) stays in the existing project formats. The [local review helper](../skills/board-meeting/review.py) appends decisions to `Review.jsonl` in the working folder. It rejects stale IDs, mismatched scopes and invalid transitions. It neither interprets human intent nor executes a step. Copilot must interpret your reply and check the actual files; the log is not a permission system or a safety interlock.
+The [evidence trail](guide.md#trace-a-requirement-through-the-project) stays in the existing project formats. The [local review helper](../skills/board-meeting/review.py) appends decisions to `Review.jsonl` in the working folder. It rejects stale IDs, mismatched scopes and invalid transitions. It neither interprets human intent nor executes a step. Your agent must interpret your reply and check the actual files; the log is not a permission system or a safety interlock.
 
 [Resume in the same folder](guide.md#pause-and-resume). If a session ended during an action, verify what actually happened before considering a retry. If you change the regulator, preserve the original revision and [reopen the affected checks](guide.md#when-the-design-changes). Approval of the old package does not cover a different one.

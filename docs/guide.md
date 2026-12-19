@@ -1,12 +1,14 @@
 # Walkthrough: ten temperature sensor boards
 
-[Install the skills](../README.md#start-with-copilot) · [Eight steps](#follow-the-eight-steps) · [Test results](#read-a-test-result) · [Python commands](#try-it-without-copilot) · [Revisions](#when-the-design-changes)
+[Install the skills](../README.md#install-the-skills) · [Eight steps](#follow-the-eight-steps) · [Test results](#read-a-test-result) · [Python commands](#use-python-without-an-agent) · [Revisions](#when-the-design-changes)
 
 This guide follows “use 3.3 V” from a design request to a test on the finished board. Use [Board Meeting](board-meeting.md) for coordination, a specialist for a single question or either original command. Each pauses after one reviewable result.
 
-## Open your project folder and give Copilot a goal
+## Open your project folder and give your agent a goal
 
-The skill instructions and tool messages are in German. The prompts below ask Copilot to explain the work in English. Keep the command names, file names, and column headings exactly as shown.
+Use any AI coding agent that supports the open [Agent Skills format](https://agentskills.io/specification). The examples use slash commands. If your agent starts skills by name, replace `/board-meeting` with “Use the `board-meeting` skill” and do the same for other skills.
+
+The skill instructions and helper messages are in German. The prompts below ask your agent to explain the work in English. Keep the skill names, file names and column headings exactly as shown.
 
 **For a new KiCad board**, open an empty project folder and try this prompt:
 
@@ -16,7 +18,7 @@ The skill instructions and tool messages are in German. The prompts below ask Co
 
 > /pcb-design-workflow Reply in simple English. Review revision B of my Altium Designer board with the standard set of parts fitted. Read the existing reports. Tell me what has passed, what is still open, and which check to do next. Leave the original files unchanged.
 
-**For parts only**, give Copilot a parts list or a set of requirements:
+**For parts only**, give your agent a parts list or a set of requirements:
 
 > /pcb-bauteilauswahl Reply in English. Compare temperature sensors for ten boards plus two spares. Check the voltage range, package and availability. Link the manufacturer’s datasheet for each candidate and flag anything you cannot verify.
 
@@ -25,13 +27,13 @@ For a standalone comparison, look under `Bauteile` rather than `02_Bauteile`. Fo
 Use files from the **same revision and assembly variant**. A revision is a version of the design. A variant tells you which parts are fitted to that version.
 
 - **KiCad:** Keep the project (`.kicad_pro`), schematic (`.kicad_sch`), board (`.kicad_pcb`), and libraries together.
-- **Altium Designer:** If Copilot cannot open the project in Altium, provide a PDF schematic, a list of connections, a parts list, part positions, and check reports.
+- **Altium Designer:** If your agent cannot open the project in Altium, provide a PDF schematic, a list of connections, a parts list, part positions, and check reports.
 
-Without access to the design software, Copilot can review exports and list the checks you still need to run. Ask for the report before treating a check as complete.
+Without access to the design software, your agent can review exports and list the checks you still need to run. Ask for the report before treating a check as complete.
 
 ## Follow the eight steps
 
-Each step has a folder. The [workflow map](diagrams/workflow.svg) shows the order, not a batch job. Copilot checks available sources first, asks a few related questions and explains its recommendation. Review the result, evidence, uncertainties, file location and proposed action before approving that action alone.
+Each step has a folder. The [workflow map](diagrams/workflow.svg) shows the order, not a batch job. Your agent checks available sources first, asks a few related questions and explains its recommendation. Review the result, evidence, uncertainties, file location and proposed action before approving that action alone.
 
 ### 1. Decide what the board must do
 
@@ -103,11 +105,11 @@ Keep `PWR-01` in the project log, the test plan and the report. Give each run it
 
 *A plan says what to test. Only a reading from an identified board counts as a hardware measurement.*
 
-After a change, `/paper-trace` records the reason in `Projekt.md`, updates affected checks in `Pruefplan.csv` and checks the records again. It maintains this trail throughout the design. The [Python example](#try-it-without-copilot) shows the file formats.
+After a change, `/paper-trace` records the reason in `Projekt.md`, updates affected checks in `Pruefplan.csv` and checks the records again. It maintains this trail throughout the design. The [Python example](#use-python-without-an-agent) shows the file formats.
 
 ## Pause and resume
 
-Say “Pause here.” Reopen the same working folder and start with `/board-meeting Resume revision A, Standard variant. Show the pending review.` Copilot checks the saved scope and files before presenting the result again. Resuming does not approve it. If the design changed, [reopen the affected checks](#when-the-design-changes) instead.
+Say “Pause here.” Reopen the same working folder and start with `/board-meeting Resume revision A, Standard variant. Show the pending review.` Your agent checks the saved scope and files before presenting the result again. Resuming does not approve it. If the design changed, [reopen the affected checks](#when-the-design-changes) instead.
 
 The review helper adds `Review.jsonl` when there is a review to record. It does not change the three files created by `projekt.py neu`. With no Python, the agent keeps the history in `Projekt.md` or, for standalone parts research, `Bauteile/Review.md`. A technical `OK` in a report is never a decision to advance.
 
@@ -125,7 +127,7 @@ These are **example readings**, not measurements from a real prototype. Both lim
 | 3.21 ± 0.02 V | 3.19 to 3.23 V | `OFFEN` (open) | The range crosses a limit. |
 | 3.16 ± 0.01 V | 3.15 to 3.17 V | `FEHLER` (fail) | The whole range is outside the limits. |
 
-## Try it without Copilot
+## Use Python without an agent
 
 You can create a project folder and check its records with **Python 3.10 or newer**. No extra packages are needed. The scripts do not draw a board, run KiCad or Altium, or order parts.
 

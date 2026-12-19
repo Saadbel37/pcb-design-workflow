@@ -1,19 +1,34 @@
-# Board Meeting · PCB design with GitHub Copilot
+# Board Meeting · PCB design with AI coding agents
 
-Design or review a board in **KiCad** or **Altium Designer**, one decision at a time. `/board-meeting` stops after **one reviewable result**, even in the middle of a phase. It shows the evidence, uncertainties, file location and one proposed next step. Your explicit approval authorizes only that step.
+Design or review a board in **KiCad** or **Altium Designer** with any AI coding agent that supports the open [Agent Skills format](https://agentskills.io/specification).
 
-[Quick start](#start-with-copilot) · [14 commands](#choose-a-command) · [Eight phases](#follow-the-eight-steps) · [Python only](#try-it-without-copilot)
+Board Meeting asks your agent to stop after **one reviewable result**, even in the middle of a phase. It shows the evidence, uncertainties, file location and one proposed next step. Your explicit approval authorizes only that step.
 
-## Start with Copilot
+[Quick start](#install-the-skills) · [14 skills](#choose-a-skill) · [Eight phases](#follow-the-eight-steps) · [Python only](#use-python-without-an-agent)
 
-Install all 14 skills together with a recent [GitHub CLI](https://cli.github.com/) that supports `gh skill`. They share files across neighboring folders and need no server. **Upgrading?** Back up local edits before replacing existing copies.
+## Install the skills
+
+Choose **one** method. Install all 14 skills together because they read files from neighboring skill folders. No server is needed. If upgrading, back up local edits before replacing existing copies.
+
+**Skills CLI** · With Node.js installed, run the [Skills CLI](https://github.com/vercel-labs/skills) and select all 14 skills for your agent:
 
 ```sh
-gh skill install Saadbel37/pcb-design-workflow --all --agent github-copilot --scope user
-gh skill list --agent github-copilot --scope user
+npx skills add Saadbel37/pcb-design-workflow
 ```
 
-Check the list against the [commands below](#choose-a-command). Open a fresh Copilot session in a new project folder or a working copy of your board. The skill instructions and helper messages are in German. For English replies, paste:
+**GitHub CLI** · With a recent [GitHub CLI](https://cli.github.com/), replace `<agent>` with `claude-code`, `cursor`, `codex`, `github-copilot`, `gemini-cli`, `opencode`, `universal` or another target listed by `gh skill install --help`:
+
+```sh
+gh skill install Saadbel37/pcb-design-workflow --all --agent <agent> --scope user
+```
+
+To choose the agent and scope interactively, run `gh skill install Saadbel37/pcb-design-workflow --all` in a terminal.
+
+**Manual install** · Download or clone this repository. Copy all 14 folders inside [`skills/`](skills/) into your agent’s skills directory, such as `.agents/skills/` in your project. Keep each folder intact, including its scripts and references.
+
+## Start a board
+
+Open a fresh agent session in a new project folder or a working copy of your board. Check that your agent can find the [14 skills](#choose-a-skill). If it supports slash commands, use `/board-meeting`. Otherwise, start with “Use the `board-meeting` skill.” The instructions and helper messages are in German; you can ask for English replies:
 
 ```text
 /board-meeting Reply in English. I need ten 3.3 V temperature sensor boards
@@ -23,9 +38,9 @@ Show me the purpose and essential features first, then wait for my review.
 
 The first review covers the goal, not the circuit. “OK, define the inputs, outputs and power” approves that next step. “OK, but add a display” brings back a revised goal for review.
 
-Already have a design? [Start from KiCad files or Altium exports](docs/guide.md#open-your-project-folder-and-give-copilot-a-goal) or [resume a pending review](docs/guide.md#pause-and-resume).
+Already have a design? [Start from KiCad files or Altium exports](docs/guide.md#open-your-project-folder-and-give-your-agent-a-goal) or [resume a pending review](docs/guide.md#pause-and-resume).
 
-## Choose a command
+## Choose a skill
 
 The **coordinator** [`/board-meeting`](skills/board-meeting/SKILL.md) starts or resumes a project and selects the specialists for the current decision. You can also call any specialist directly. The same review stops apply.
 
@@ -43,7 +58,7 @@ The **coordinator** [`/board-meeting`](skills/board-meeting/SKILL.md) starts or 
 | [`/reality-check`](skills/reality-check/SKILL.md) | Plan a safe prototype test or evaluate measurements. |
 | [`/paper-trace`](skills/paper-trace/SKILL.md) | Link decisions, requirements and reports across revisions. |
 
-| Original commands | Still supported |
+| Original skills | Still supported |
 | --- | --- |
 | [`/pcb-design-workflow`](skills/pcb-design-workflow/SKILL.md) | Continue the eight-phase workflow with your existing project files. |
 | [`/pcb-bauteilauswahl`](skills/pcb-bauteilauswahl/SKILL.md) | Research parts independently or in phase 02. |
@@ -74,6 +89,6 @@ A reading of **3.21 ± 0.02 V** could be as low as 3.19 V. With a 3.20 V minimum
 
 **Approval never overrides safety limits or missing evidence.** If the power source, current limits or stored energy are unclear, stop at safe planning. For mains power or voltages above 50 V DC or 30 V AC RMS, seek qualified supervision. See the [safety rules](skills/pcb-design-workflow/Praxis.md#sicherheitsgrenzen).
 
-## Try it without Copilot
+## Use Python without an agent
 
-The [Python quickstart](docs/guide.md#try-it-without-copilot) shows how to create a revision folder and check the records with Python 3.10 or newer. The scripts do not draw a board, approve a design or order parts.
+The [Python quickstart](docs/guide.md#use-python-without-an-agent) shows how to create a revision folder and check the records with Python 3.10 or newer. The scripts do not draw a board, approve a design or order parts.
