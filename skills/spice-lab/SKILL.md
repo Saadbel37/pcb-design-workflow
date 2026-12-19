@@ -1,14 +1,16 @@
 ---
 name: spice-lab
-description: Plan or run a circuit simulation and compare waveforms against a prediction. Für SPICE-Modelle, Arbeitspunkt, Transienten und Frequenzgang.
+description: Plan or run a SPICE simulation and compare operating points, transients or frequency response against a prediction.
 ---
 
-# Modell und Simulation · 04
+# Models and simulation · 04
 
-Lies zuerst [Review und Wiedereinstieg](../board-meeting/review.md) und [Simulationsgrenzen](../pcb-design-workflow/Praxis.md#schaltung-und-eda). Lege für **eine** Anforderungs-ID Schaltungsversion, Knoten und Bezug, Stimulus, Last, Grenzwert und Auswertefenster fest. Fehlt die unabhängige Vorhersage, lege zunächst nur die [Rechnung](../ohms-lawyer/SKILL.md) vor.
+Default to English. If the user writes in another language, reply in that language.
 
-1. Prüfe Modellherkunft, Pinreihenfolge, Parameter, Versorgung und Gültigkeitsbereich. Benenne nicht modellierte Effekte. Fehlt das Modell, liefere nur einen Ersatznachweis oder Testplan und lasse den Lauf offen.
-2. Wähle DC für Arbeitspunkt, Transienten für Start/Lastsprung oder AC um einen gültigen Arbeitspunkt für Kleinsignalfragen. Definiere vor dem Lauf kritische Ecken, Anfangswerte, Zeitschritt bzw. Frequenzraster und Abnahmemetrik. Ist nur der Plan beauftragt, hier **STOPP**.
-3. Bei beauftragtem Lauf prüfe Konvergenz, Auflösung, vollständiges Zeitfenster und Einheiten. Vergleiche z. B. Minimum und Dauer der Unterschreitung statt nur den Endwert. Prüfe auffällige Werte mit feinerem Raster. Trenne Modellfehler von Schaltungsbefunden.
+Read [review and resume](../board-meeting/review.md) and [simulation limits](../pcb-design-workflow/Praxis.md#circuit-design-and-eda) first. For **one** requirement ID, specify circuit version, node and reference, stimulus, load, limit and evaluation window. If an independent prediction is missing, first present only the [calculation](../ohms-lawyer/SKILL.md).
 
-Sichere in `04_Simulation` Netzliste, Modellbezug, Werkzeugversion, Parameter, Log, Rohdaten und Soll-Ist-Vergleich. Nur belegte Läufe als `Simulation` eintragen. **STOPP** beim Befund; fehlende oder ungültige Läufe sind kein Bestehen.
+1. Check model source, pin order, parameters, supply and valid range. List unmodeled effects. If no model is available, provide only an alternative analysis or test plan and leave the run open.
+2. Use DC for bias, transient analysis for startup or load steps, or AC around a valid operating point for small-signal questions. Before running, define corners, initial conditions, time step or frequency grid and acceptance metric. For a plan-only request, **STOP** here.
+3. For an authorized run, check convergence, resolution, units and the complete time window. Compare minimum and duration below the limit, for example, rather than only the final value. Recheck anomalies with finer resolution. Separate model errors from circuit findings.
+
+Save the netlist, model source, tool version, parameters, log, raw data and comparison in `04_Simulation`. Record only supported runs as `Simulation`. **STOP** at the finding. Missing or invalid runs do not pass.

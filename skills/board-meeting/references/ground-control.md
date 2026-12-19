@@ -1,9 +1,9 @@
-# Hin- und Rückstrompfade
+# Forward and return current paths
 
-Markiere im Schaltplan und auf dem echten Lagenaufbau je kritischem Pfad `Quelle | Last | Hinweg | Rückweg | Referenzlage | Übergang | Engstelle`. Betrachte getrennt Gleichstrom, schnelle Flanken und wechselnde Schaltzustände. Ein gemeinsamer Netzname belegt noch keinen kurzen Rückweg.
+Mark each critical path on the schematic and actual stack-up: `source | load | forward path | return | reference layer | transition | bottleneck`. Consider DC, fast edges and switching states separately. A shared net name does not prove a short return path.
 
-1. Schließe den Stromkreis bis zur Quelle. Bei schnellen Lastwechseln identifiziere auch die lokale Schleife über Abblockkondensator und Masseanschluss. Bei Wandlern vergleiche die Strompfade beider Schaltzustände; konzentriere dich auf den wechselnden Anteil.
-2. Prüfe bei Gleichstrom gemeinsame Widerstände und Bezugspotentialverschiebung (`I × R`). Bei schnellen Flanken prüfe Schleifenfläche und gemeinsame Induktivität (`L × dI/dt`), nicht nur die Taktfrequenz. Markiere Schlitze, Aussparungen, schmale Kupferstege und Unterbrechungen durch Via-Felder.
-3. Folge bei jedem Lagenwechsel dem Rückstrom. Bei gleichem Bezugspotential prüfe nahe Rückstromvias. Bei verschiedenen Referenzen kläre den erlaubten Wechselstrompfad und die notwendige Entkopplung. Isolationsgrenzen erhalten; keine Massebrücke als pauschale Abhilfe.
+1. Close the loop back to the source. For fast load changes, identify the local loop through the decoupling capacitor and ground pin. For converters compare both switching states and focus on the changing current path.
+2. For DC, check common resistance and reference shifts (`I × R`). For fast edges, consider loop area and shared inductance (`L × dI/dt`), not just clock frequency. Mark slots, cutouts, narrow copper bridges and interruptions from via fields.
+3. Trace the return at each layer change. For the same reference potential, check for nearby return vias. For different references, determine the allowed AC path and required decoupling. Preserve isolation barriers; never bridge grounds as a generic fix.
 
-Dokumentiere Netz, Lage, Koordinaten, betroffene Funktion und eine konkrete Korrekturmöglichkeit. Kontrolliere den Pfad nach Zonenfüllung erneut. Ohne Stack-up oder Kupferdaten nur eine Prüfhypothese melden.
+Record net, layer, coordinates, affected function and one concrete correction. Recheck after zone refill. Without stack-up or copper data, report only a hypothesis to verify.

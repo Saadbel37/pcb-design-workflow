@@ -1,14 +1,16 @@
 ---
 name: reality-check
-description: Plan safe PCB bring-up, evaluate prototype measurements or isolate a discrepancy. Für Inbetriebnahme, Messunsicherheit und Hardware-Abnahme.
+description: Plan safe PCB bring-up, evaluate prototype measurements and uncertainty, or isolate a hardware discrepancy.
 ---
 
-# Prototyp prüfen · 08
+# Prototype testing · 08
 
-Lies vor allem anderen [Review und Wiedereinstieg](../board-meeting/review.md), [Sicherheitsgrenzen](../pcb-design-workflow/Praxis.md#sicherheitsgrenzen) und [Prototyp](../pcb-design-workflow/Praxis.md#prototyp). Identifiziere Prüfling, Revision, Variante, Firmware, Energiequelle, Strombegrenzung, gespeicherte Energie und Testziel. Bei ungeklärtem Risiko nur sichere Planung oder Dokumentenprüfung. Keine pauschalen Grenzwerte.
+Default to English. If the user writes in another language, reply in that language.
 
-- **Testplan:** Leite zulässige Spannungs-, Strom- und Temperaturgrenzen sowie Abbruchbedingungen aus konkreten Belegen ab. Plane erst spannungslose Prüfung, dann Versorgung, einzelne Funktionsblöcke und zuletzt Integration. Benenne je Test Messpunkt, Bezug, Instrument, Bereich, Belastung, Bedingungen, erwartetes Intervall und Abbruchkriterium. **STOPP** vor Durchführung.
-- **Auswertung:** Ordne echte Rohdaten dem Prüfling und der Test-ID zu. Prüfe Zeitfenster, Einheiten, Auflösung, Messaufbau und absolute Unsicherheit. Vergleiche unter gleichen Bedingungen gegen Spezifikation, Rechnung und Simulation nach [Nachweisregeln](../board-meeting/references/trust-but-verify.md). Bei Überstrom oder unerwarteter Erwärmung Versuch abbrechen, keine weiteren Belastungsversuche vorschlagen.
-- **Abweichung:** Trenne mögliche Messfehler, Modellgrenzen und Hardwareursachen. Schlage einen sicheren, unterscheidenden Test mit nur einer geänderten Variable vor. Nach einer Korrektur ursprünglichen Fehler und Nachbarfunktionen erneut bewerten.
+First read [review and resume](../board-meeting/review.md), [safety limits](../pcb-design-workflow/Praxis.md#safety-limits) and [prototype testing](../pcb-design-workflow/Praxis.md#prototype-testing). Identify the unit, revision, variant, firmware, source, current limit, stored energy and test objective. With unclear hazards, limit work to safe planning or document review. Do not assume generic limits.
 
-Liefere eine Vorlage in `08_Hardwaretest`, verlinke Rohdaten und kennzeichne nur reale Messungen als `Messung`. Ohne Prüfling oder Daten bleibt die Hardware offen. **STOPP** nach dem beauftragten Befund. Abschluss nur mit passenden Nachweisen für alle Muss-Kriterien.
+- **Test plan:** Derive voltage, current and temperature limits and abort conditions from evidence. Plan unpowered checks first, then supply, individual blocks and finally integration. Specify each test point, reference, instrument, range, loading, conditions, expected interval and abort criterion. **STOP** before execution.
+- **Evaluation:** Link actual raw data to the unit and test ID. Check time window, units, resolution, setup and absolute uncertainty. Compare against specification, calculation and simulation under matching conditions using the [evidence rules](../board-meeting/references/trust-but-verify.md). Stop testing for overcurrent or unexpected heating. Do not propose further load tests in that state.
+- **Discrepancy:** Separate possible measurement errors, model limitations and hardware causes. Propose one safe discriminating test changing one variable. After a correction, reassess the original failure and neighboring functions.
+
+Deliver one result in `08_Hardwaretest` with raw data links. Only real readings count as `Messung`. Without a prototype or data, leave hardware status open. **STOP** after the requested finding. Close only when appropriate evidence covers all mandatory criteria.

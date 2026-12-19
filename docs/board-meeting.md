@@ -1,6 +1,8 @@
 # Board Meeting: one result, one decision
 
-[Install all 14 skills](../README.md#install-the-skills) together for any AI coding agent that supports the open [Agent Skills format](https://agentskills.io/specification). Start with `/board-meeting` or ask your agent to use the `board-meeting` skill by name. You can also call a specialist directly or keep using `/pcb-design-workflow` and `/pcb-bauteilauswahl`. The same review rule applies in English and German.
+[Install all 14 skills](../README.md#install-the-skills) together for any AI coding agent that supports the open [Agent Skills format](https://agentskills.io/specification). Start with `/board-meeting` or ask your agent to use the `board-meeting` skill by name. You can also call a specialist directly or keep using `/pcb-design-workflow` and `/pcb-bauteilauswahl`.
+
+All skills use **English by default**. If you write in German or another language, your agent replies in that language. The same review rules apply in every language.
 
 ## Who does what
 

@@ -1,16 +1,18 @@
 ---
 name: fab-ready
-description: Prepare or verify PCB fabrication and assembly exports, Gerbers, drills, BOM and pick-and-place. Für Fertigungsdaten und Bestückungspakete.
+description: Prepare or verify PCB fabrication and assembly exports, Gerbers, drills, BOM and pick-and-place data.
 ---
 
-# Fertigungsunterlagen · 07
+# Manufacturing records · 07
 
-Lies zuerst [Review und Wiedereinstieg](../board-meeting/review.md) und [Fertigung](../pcb-design-workflow/Praxis.md#fertigung). Bestimme geprüften Entwurfsstand, Variante, Fertigervorgaben, Ausgabeformat und offenen Review-Status. Bei fehlenden Voraussetzungen nur eine Lückenliste oder einen klar gekennzeichneten Entwurf liefern.
+Default to English. If the user writes in another language, reply in that language.
 
-Wähle genau einen Auftrag:
+Read [review and resume](../board-meeting/review.md) and [manufacturing](../pcb-design-workflow/Praxis.md#manufacturing) first. Identify the reviewed design, variant, fabricator requirements, output format and pending reviews. If prerequisites are missing, deliver only a gap list or a clearly labeled draft.
 
-- **Paket vorbereiten:** Nutze einen neuen Unterordner in `07_Fertigung`. Erfasse Ausgabeauftrag, Werkzeugversion, Datum, Revision, Variante, Umfang, Dateinamen, Prüfsummen und Ausnahmen. Prüfe Vollständigkeit gegen die vereinbarte Dateiliste. Keine alten Exporte beimischen.
-- **Leiterplattendaten prüfen:** Öffne die tatsächlichen Exporte in einem unabhängigen Betrachter. Vergleiche Lagenfolge, Maßstab, Umriss, Ausschnitte, Masken, Kupfer, metallisierte und nicht metallisierte Bohrungen mit dem Soll. Dokumentiere offene Viewer- oder Formatgrenzen.
-- **Bestückungsdaten prüfen:** Gleiche jede bestückte Referenz genau einmal über BOM, Positionsdatei und Zeichnung ab. Trenne DNP und Handbestückung. Verifiziere Einheit, Ursprung, Unterseitenspiegelung, Rotation, Pin 1 und Polung anhand asymmetrischer Teile in der Vorschau.
+Choose one task:
 
-Liefere Verzeichnis oder Prüfbericht mit Abweichungen und betroffenen Dateien. Geänderte Exporte erfordern erneute Prüfung. **STOPP** beim Ergebnis. Paket erstellen, technisch prüfen, freigeben, versenden, bestellen und bestücken sind getrennte Handlungen.
+- **Prepare a package:** Use a new subfolder in `07_Fertigung`. Record output job, tool version, date, revision, variant, scope, filenames, checksums and exceptions. Check completeness against the agreed file list. Exclude obsolete exports.
+- **Check fabrication data:** Open the actual exports in an independent viewer. Compare stack-up, scale, outline, cutouts, masks, copper, plated and non-plated holes against requirements. Document any viewer or format limitations.
+- **Check assembly data:** Match each fitted reference exactly once across BOM, position file and drawing. Separate DNP and manual assembly. Verify units, origin, bottom-side mirroring, rotation, pin 1 and polarity using asymmetric parts in the preview.
+
+Deliver the manifest or report with deviations and affected files. Recheck changed exports. **STOP** at the result. Preparation, technical review, release, sending, ordering and assembly are separate actions.

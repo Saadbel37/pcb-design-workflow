@@ -1,16 +1,18 @@
 ---
 name: route-master
-description: Plan or inspect PCB placement, routing, stack-up, DRC or enclosure fit in KiCad or Altium. Für Leiterbahnführung, Lagenaufbau und mechanische Passung.
+description: Plan or inspect PCB placement, routing, stack-up, design rule checks or enclosure fit in KiCad or Altium.
 ---
 
-# Layout und Einbau · 05
+# Layout and fit · 05
 
-Lies zuerst [Review und Wiedereinstieg](../board-meeting/review.md) und [Layout und Passung](../pcb-design-workflow/Praxis.md#layout-und-passung). Gleiche Schaltplan, Platine, Footprints, bestückte Variante, Gehäuse und Fertigerregeln ab. Arbeite nur in einer freigegebenen Kopie. Ohne Editor liefere konkrete Vorgaben statt eines angeblich geänderten Boards.
+Default to English. If the user writes in another language, reply in that language.
 
-Bearbeite **einen** Ausschnitt:
+Read [review and resume](../board-meeting/review.md) and [layout and fit](../pcb-design-workflow/Praxis.md#layout-and-fit) first. Match the schematic, board, footprints, fitted variant, enclosure and fabrication rules. Work only on an authorized copy. Without an editor, deliver specific instructions rather than claiming the board changed.
 
-- **Platzierung:** Fixiere Umriss, Schrauben, Sperrflächen, Steckrichtung und Höhen. Ordne kritische Stromschleifen und Entkopplung zuerst an. Trenne Wärmequellen von Sensoren und prüfe [Kupfer und Wärmeabfuhr](../board-meeting/references/keep-it-cool.md).
-- **Routing:** Leite Netzklassen aus realem Lagenaufbau, Strom, Spannungsfall, Abständen und Schnittstellenvorgaben ab. Verfolge [Hin- und Rückstrom](../board-meeting/references/ground-control.md) einschließlich Vias. Prüfe Engstellen, Referenzwechsel und Testzugang. Keine geratenen Impedanzbreiten.
-- **DRC oder Passung:** Nutze die [passende EDA-Prüfung](../pcb-design-workflow/Praxis.md#schaltung-und-eda) mit gefüllten Zonen, Parität und tatsächlichen Regeln oder vergleiche bestückte Geometrie samt Toleranzen mit der Hülle. Liste Ausnahmen, fehlende Körper und kleinste belegte Abstände.
+Address **one** area:
 
-Speichere den Stand in `05_Layout` mit Netz/Referenz, Lage, Koordinaten, Regelquelle und Befund. Fehlende Fertigerdaten, Modelle oder Berichte offenlassen. **STOPP** nach der gewählten Vorlage, vor Umsetzung weiterer Änderungen.
+- **Placement:** Fix the outline, screws, keepouts, mating direction and heights. Place critical loops and decoupling first. Separate heat sources from sensors and check [copper and heat flow](../board-meeting/references/keep-it-cool.md).
+- **Routing:** Derive net classes from the actual stack-up, current, voltage drop, clearances and interface requirements. Trace [forward and return paths](../board-meeting/references/ground-control.md) including vias. Check bottlenecks, reference changes and test access. Never guess controlled-impedance widths.
+- **DRC or fit:** Use the [appropriate EDA check](../pcb-design-workflow/Praxis.md#circuit-design-and-eda) with filled zones, parity and actual rules, or compare assembled geometry and tolerances with the enclosure. List exclusions, missing solids and minimum verified clearances.
+
+Save the result in `05_Layout` with net/reference, layer, coordinates, rule source and finding. Leave missing fabrication data, models or reports open. **STOP** after the chosen result, before further changes.

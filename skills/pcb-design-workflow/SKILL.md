@@ -1,59 +1,61 @@
 ---
 name: pcb-design-workflow
-description: Begleite ein PCB-Projekt von der Idee bis zum geprüften Prototyp und zur nächsten Revision. Bei Leiterplattenentwurf, Projektstart oder Fortsetzung mit KiCad oder Altium, Schaltplan, Simulation, Layout, Design Review, Fertigung, Inbetriebnahme und Messauswertung verwenden. Für reine Bauteilrecherche gibt es pcb-bauteilauswahl.
+description: Start or resume a KiCad or Altium PCB project from concept through schematic, simulation, layout, review, manufacturing, prototype testing and revision. For parts research alone use pcb-bauteilauswahl.
 ---
 
-# PCB-Design von A bis Z
+# PCB design from A to Z
 
-Lies bei vollständiger Installation zuerst [Review und Wiedereinstieg](../board-meeting/review.md) und verwende [board-meeting](../board-meeting/SKILL.md) für die Auswahl des aktuellen Schritts. Erkläre Entscheidungen in einfacher Sprache. Bei einem Teilauftrag bleibe im angefragten Umfang. Die Phasen unten sind eine Referenz, keine automatisch abzuarbeitende Liste.
+Default to English. If the user writes in another language, such as German, reply in that language.
 
-**STOPP nach jedem prüfbaren Ergebnis, auch innerhalb einer Phase.** Auch bei Einzelinstallation: Notiere in `Projekt.md` Stand, Vorlagen-ID, Ergebnis, Beleg und Pfad, Unsicherheit, Entscheidung und genau einen vorgeschlagenen Schritt. Zeige die Vorlage und warte. Nur ausdrückliche Zustimmung zur aktuellen Vorlage erlaubt genau diesen Schritt. Sachantwort, Prüfstatus `OK`, Schweigen, Pause, Ablehnung oder alte Zustimmung erlauben kein Weiterarbeiten. Bei „OK, aber …“ nur korrigieren und neu vorlegen. Beim Wiedereinstieg offene Vorlage zuerst zeigen. Sicherheit und Pflichtnachweise bleiben verbindlich.
+With the full installation, read [review and resume](../board-meeting/review.md) first and use [board-meeting](../board-meeting/SKILL.md) to choose the current step. Explain decisions plainly. Stay within the requested scope. The phases below are a reference, not a list to run automatically.
 
-## Start und Wiedereinstieg
+**STOP after every reviewable result, even within a phase.** Even when installed alone, record the revision, review ID, result, evidence and path, uncertainty, decision and one proposed step in `Projekt.md`. Present the review and wait. Only explicit approval of the current result permits that one step. A factual answer, an `OK` test status, silence, pause, rejection or stale approval does not advance work. For “OK, but …” make only the correction and present it again. On resume, show the pending review first. Safety and mandatory evidence still apply.
 
-1. Suche im freigegebenen Projekt nach bestehender Revision, Bestückungsvariante, Vorgaben, EDA-Quellen und Prüfberichten. Trenne verschiedene Stände. Bei einer Erklärungsfrage nichts anlegen. Bei einem bestehenden Projekt ohne Review-Verlauf zuerst Stand und früheste relevante Lücke vorlegen.
-2. Recherchiere verfügbare Fakten selbst. Kläre nur entscheidende Lücken der aktuellen Entscheidung in kleinen Fragerunden. Empfehle eine Lösung mit Grund. Kennzeichne Annahmen, setze keine Sicherheitswerte voraus. Bevor du konkrete Anschluss- oder Messanweisungen gibst, lies die Sicherheitsgrenzen in **Praxis.md**.
-3. Lege pro Revision und Variante eine neue Mappe an, z. B. `PCB\A_Standard`. Führe `python "<Skill-Ordner>\projekt.py" neu "<neue Mappe>" --eda KiCad` aus. Erlaubt sind auch `Altium` und `Offen`. Nie in das Originalprojekt hinein neu initialisieren. Für eine vorhandene Mappe nutze `python "<Skill-Ordner>\projekt.py" status "<Mappe>"`. Ohne Python nutze dieselben Ordner und Prüfregeln aus `projekt.py` manuell und benenne diese Einschränkung.
-4. Pflege `Projekt.md` (Anforderungen, Annahmen, Änderungsverlauf), `Pruefplan.csv` (Aufgaben und Nachweise) und `Messwerte.csv` selbst. Der Nutzer soll keine Vorlagen von Hand abschreiben müssen. Ein leerer Ordner ist kein Arbeitsergebnis.
+## Start or resume
 
-## Acht Phasen
+1. Inspect the authorized project for revision, assembly variant, requirements, EDA sources and test reports. Separate revisions. For explanation-only questions, create nothing. For existing work without review history, first present the current state and earliest relevant gap.
+2. Research available facts yourself. Ask short rounds of questions only about critical gaps in this decision. Recommend a solution with reasons. Label assumptions; never assume safety limits. Before connection or measurement instructions read the [safety limits](Praxis.md#safety-limits).
+3. Create a separate folder per revision and variant, e.g. `PCB\A_Standard`. Run `python "<skill folder>\projekt.py" neu "<new folder>" --eda KiCad`. Other choices are `Altium` and `Offen` (undecided). Never initialize inside the original project. For an existing folder use `python "<skill folder>\projekt.py" status "<folder>"`. Without Python, follow the same structure and checks in [projekt.py](projekt.py) manually and disclose the limitation.
+4. Maintain `Projekt.md` (requirements, assumptions and changes), `Pruefplan.csv` (checks and evidence) and `Messwerte.csv` yourself. Keep the existing names, headers and status codes. Do not ask the user to copy templates. An empty folder is not a result.
 
-### 01 · Anforderungen und Konzept
+## Eight phases
 
-Fünf getrennte Vorlagen in `01_Konzept`, jeweils mit **STOPP**: (a) Zweck und Funktionen, (b) Blackbox mit Ein-/Ausgängen und Versorgung, (c) Alternativen und begründete Empfehlung einer möglichst einfachen bewährten Lösung, (d) Blockbild mit Schnittstellen und Strompfaden, (e) prüfbare Spezifikation samt Prüfplan. Pro Muss-ID Sollwert, Einheit, Toleranz, Betriebsbedingungen und Abnahmetest festhalten. Berücksichtige Start und Spitzenlast, Gehäuse, Steckerpositionen, Fertigerregeln und Risiken. Erst einzelne Blöcke prüfen, danach integrieren.
+### 01 · Requirements and concept
 
-### 02 · Bauteile und Datenblätter
+Prepare five separate reviews in `01_Konzept`, each with a **STOP**: (a) purpose and features, (b) black-box inputs, outputs and power, (c) alternatives with a reasoned recommendation favoring simple proven designs, (d) block diagram with interfaces and current paths, (e) testable specification and test plan. For each mandatory ID record target, unit, tolerance, operating conditions and acceptance test. Consider startup and peak loads, enclosure, connectors, fabrication rules and risks. Test blocks individually before integration.
 
-Nutze [pcb-bauteilauswahl](../pcb-bauteilauswahl/SKILL.md) mit dem Ausgabeordner `02_Bauteile` der aktuellen Mappe. Fehlt das Modul, führe die Recherche mit den verfügbaren Mitteln aus: exakte Herstellerteilenummer, Gehäuse, Originaldatenblatt mit Revision, technische Reserven und Zuverlässigkeit, Lebenszyklus, autorisierte Lieferquellen, verfügbare Menge und Preisstaffeln zum Bedarf. Lege je Typ die Herstellerlinks, erlaubte PDFs und pro Los einen datierten Vergleich ab. Benenne Beleglücken und Alternativen. **STOPP vor 03.** Plane den erneuten Abgleich mit der realen Bestückung nach Schaltplan und Layout ein.
+### 02 · Parts and datasheets
 
-### 03 · Schaltung und Schaltplan
+Use [pcb-bauteilauswahl](../pcb-bauteilauswahl/SKILL.md) with the current `02_Bauteile` folder. If unavailable, research the exact manufacturer part number, package, original datasheet revision, margins, reliability, lifecycle, authorized suppliers, available quantity and applicable price breaks. Save manufacturer links, permitted PDFs and a dated lot comparison. Identify evidence gaps and alternatives. **STOP before 03.** Plan to reconcile the preliminary list against the actual assembly after schematic and layout work.
 
-Lies **Praxis.md**, Abschnitt „Schaltung und EDA“. Dimensioniere die Schaltungsblöcke, inklusive Versorgung, Referenzen, Schutz, Abblockung, Pegeln und Startzuständen. Dokumentiere die Rechnung mit Einheiten. Leite aus dem Blockbild eine Pin- und Netzliste sowie Testpunkte ab. Erstelle oder überarbeite den Schaltplan im beauftragten Umfang, wenn ein geeignetes Werkzeug verfügbar ist. Arbeite sonst mit einer umsetzbaren Verbindungstabelle und benenne die noch nötige EDA-Arbeit. Ergebnis in `03_Schaltplan`: Schaltplanstand, Pinliste und bewerteter ERC-Bericht. Offene Pins, unversorgte Baugruppen und ungeklärte Bibliothekszuordnungen blockieren die Abnahme.
+### 03 · Circuit and schematic
 
-### 04 · Rechnung und Simulation
+Read [circuit design and EDA](Praxis.md#circuit-design-and-eda). Size circuit blocks including power, references, protection, decoupling, levels and startup states. Document calculations with units. Derive pins, nets and test points from the block diagram. Create or update the requested schematic with suitable tools; otherwise provide an actionable connection table and identify remaining EDA work. Keep schematic revision, pin list and assessed ERC report in `03_Schaltplan`. Unresolved pins, unpowered blocks and unclear library mappings block acceptance.
 
-Halte die erwarteten Werte aus 01 und 03 vor der Simulation fest. Wähle je Fragestellung Arbeitspunkt, Einschalten, Lastsprung, Frequenzgang oder Toleranzanalyse. Prüfe die Modellgrenzen und untersuche relevante Kombinationen aus Versorgung, Temperatur und Last. Lege Modelle bzw. Bezugsquellen, Netzliste, Werkzeugversion, Parameter, Rohdaten und Soll-Ist-Vergleich in `04_Simulation` ab. Trage Zahlen mit der passenden Art in `Messwerte.csv` ein. Fehlt ein Modell, dokumentiere die Ersatzrechnung und den ausstehenden Test. Eine bloße Rechnung ist kein Simulationslauf.
+### 04 · Calculation and simulation
 
-### 05 · Platzierung, Routing und Einbau
+Record predictions from 01 and 03 before simulation. Select bias, startup, load step, frequency response or tolerance analysis for the question. Check model limits and relevant combinations of supply, temperature and load. Save models or sources, netlist, tool version, parameters, raw data and target comparison in `04_Simulation`. Record numeric results under the correct type in `Messwerte.csv`. If no model is available, document the alternative calculation and outstanding test. A calculation is not a simulation run.
 
-Lies **Praxis.md**, Abschnitt „Layout und Passung“. Nutze die Grenzen aus 01, die Footprints aus 02 und die kritischen Strompfade aus 03. Lege Umriss, Lagenaufbau, Netzklassen, Platzierungsreihenfolge und Routing fest. Setze den Entwurf im verfügbaren Editor um oder liefere konkrete Platzierungs- und Routingvorgaben mit offenen Punkten. Ergebnis in `05_Layout`: Platinenstand, Lagen und Regeln, Positionsdaten, DRC-Bericht und mechanischer Befund. Ein Screenshot ersetzt keine Abstandsprüfung.
+### 05 · Placement, routing and fit
 
-### 06 · Design Review
+Read [layout and fit](Praxis.md#layout-and-fit). Use constraints from 01, footprints from 02 and critical current paths from 03. Define outline, stack-up, net classes, placement order and routing. Implement the design in the available editor or deliver precise placement and routing guidance with open issues. Keep the board revision, layers and rules, position data, DRC report and fit findings in `05_Layout`. A screenshot does not verify clearance.
 
-Vergleiche das Ergebnis mit der ursprünglichen Spezifikation, nicht nur mit dem Schaltplan. Verfolge kritische Signale von der Funktion über Pin, Netz, Pad und Steckerkontakt bis zum tatsächlichen Gegenstück. Prüfe die Zuordnung von Stückliste, Bestückung, Gehäuse, Polung und Pin 1. Prüfe ERC, DRC, Übereinstimmung von Schaltplan und Platine, Thermik, Fertigbarkeit und Testzugang. Bei Bedarf vertausche zwei Zuordnungen **nur in einer Testkopie** und prüfe, ob der Vergleich die Abweichung meldet. Ergebnis in `06_Review`: Befunde mit Referenz, Auswirkung, Abhilfe und Nachprüfung. Keine Fertigungsfreigabe bei ungeklärten Muss-Kriterien.
+### 06 · Design review
 
-### 07 · Fertigung und Bestückung
+Compare with the original specification, not just the schematic. Trace critical signals from function through pin, net, pad and connector contact to the actual counterpart. Check BOM, fitted parts, package, polarity and pin 1. Review ERC, DRC, schematic-board parity, thermal behavior, manufacturability and test access. If useful, swap two mappings **only in a test copy** to check detection. Record reference, impact, remedy and retest in `06_Review`. No fabrication release with unresolved mandatory criteria.
 
-Lies **Praxis.md**, Abschnitt „Fertigung“. Erzeuge für die geprüfte Revision und Variante ein getrenntes Paket in `07_Fertigung`. Kontrolliere die exportierten Dateien selbst, nicht nur die Einstellungen. Liefere ein Inhaltsverzeichnis mit Versionsstand und dokumentiere die Prüfung der Fertigungs- und Bestückungsdaten. Entwürfe deutlich kennzeichnen. Freigabe, Weitergabe, Bestellung und Bestückung sind getrennte Entscheidungen des Nutzers; keine davon allein aus der Existenz eines Pakets ableiten.
+### 07 · Manufacturing and assembly
 
-### 08 · Inbetriebnahme, Messung und Abschluss
+Read [manufacturing](Praxis.md#manufacturing). Create a separate package for the reviewed revision and variant in `07_Fertigung`. Inspect the exported files themselves, not just settings. Include a versioned manifest and document checks of fabrication and assembly data. Mark drafts clearly. Release, sending, ordering and assembly each require separate user decisions. A package alone authorizes none of them.
 
-Lies zuerst **Praxis.md**, Abschnitte „Sicherheitsgrenzen“ und „Prototyp“. Erstelle den Prüfablauf mit Abbruchkriterien. Ordne echte Messdaten dem konkreten Prüfling, der Revision und ggf. Firmware zu. Vergleiche Messung, Simulation und ursprüngliche Sollwerte unter gleichen Bedingungen. Ergebnis in `08_Hardwaretest`: Prüfprotokoll, Rohdaten, Abweichungen und wiederholbare Testfälle. Ohne Prototyp oder Messdaten nur den Testplan liefern, Hardwarestatus offenlassen. Schließe erst ab, wenn alle Muss-Anforderungen durch passende Nachweise gedeckt sind.
+### 08 · Bring-up, measurement and closure
 
-## Status und Änderungen
+Read [safety limits](Praxis.md#safety-limits) and [prototype testing](Praxis.md#prototype-testing) first. Prepare the test procedure with abort criteria. Tie real readings to a particular unit, revision and firmware where applicable. Compare measurements, simulations and original targets under matching conditions. Store reports, raw data, deviations and reproducible cases in `08_Hardwaretest`. Without a prototype or readings deliver only the test plan, leaving hardware status open. Close only when appropriate evidence covers all mandatory requirements.
 
-Nutze für die Dateien und die Auswertung die Regeln in **Praxis.md**, Abschnitt „Protokoll“. Führe `status` nach jeder wesentlichen Änderung und bei Übergabe aus. Der Helfer prüft die Dokumentation und vergleicht Messintervalle, er erteilt keine Freigabe.
+## Status and changes
 
-Bei einer Änderung die alte Mappe erhalten. Notiere Ursache, alte und neue Revision, betroffene Anforderungs-IDs und Bauteile. Öffne betroffene Prüfungen samt Folgeschritten wieder. Bei einer reinen Grenzwertänderung vorhandene, passende Rohdaten neu auswerten. Bei geändertem Bauteil auch Gehäuse, Pinbelegung, Simulation, Layout und Bestückungsdaten prüfen. Bei geänderter Geometrie die Passung neu messen. Übernimm alte Nachweise nur mit dokumentierter Begründung ihrer Gültigkeit. Nach der Korrektur denselben Fehlerfall und betroffene Nachbarfunktionen erneut prüfen.
+Follow the [record rules](Praxis.md#project-records). Run `status` after significant changes and at handoff. The helper checks records and intervals, not design approval.
 
-Berichte knapp: **Stand · erledigt mit Nachweis · offen oder fehlerhaft · nächster konkreter Schritt**. Nenne den Pfad zur Mappe. Ein Prüfplan, eine Berechnung, eine Simulation und eine Hardwaremessung sind vier verschiedene Arten von Evidenz.
+Preserve the old folder. Record cause, old and new revisions, affected IDs and parts. Reopen affected checks and downstream work. If only a limit changed, reassess applicable raw data. For changed parts revisit package, pinout, simulation, layout and assembly files. Remeasure fit after geometry changes. Carry evidence forward only with documented justification. Retest the original failure and affected neighboring functions after correction.
+
+Report **state · completed work with evidence · open or failed checks · one concrete next step**. Include the folder path. A test plan, calculation, simulation and hardware measurement are distinct kinds of evidence.

@@ -1,54 +1,54 @@
 {
-  "projekt": "Lantern 65 Studio · Rev A · Beispiel für U3",
+  "projekt": "Lantern 65 Studio · Rev A · U3 example",
   "stand": "18.12.2026",
   "platinen": 5,
   "land": "DE",
   "waehrung": "EUR",
-  "rahmen": "Übungsfall, keine Bestellung. Nur U3 aus dem öffentlichen Beispiel, eine Position pro Platine, fünf Platinen ohne Reserve. Deutschland und EUR dienen als Beispiel. C15516 ist der Bestellcode in der Ausgangsliste, nicht die Herstellerteilenummer. Dokumentation per Herstellerlink, keine lokale PDF-Kopie.",
-  "fazit": "Für fünf Platinen werden fünf Regler benötigt. Preis und sofortige Lieferbarkeit sind offen.",
+  "rahmen": "Example only, not an order. Only U3 from the public example: one per board, five boards and no spares. Germany and EUR are examples. C15516 is the order code in the source list, not the manufacturer part number. Manufacturer link provided; no local PDF copy.",
+  "fazit": "Five boards require five regulators. Price and immediate availability are unconfirmed.",
   "teile": [
     {
       "refs": ["U3"],
       "pro_platine": 1,
       "reserve": 0,
-      "funktion": "3,3-V-Spannungsregler",
+      "funktion": "3.3 V voltage regulator",
       "status": "Vorgabe",
       "hersteller": "Texas Instruments",
       "mpn": "TPS63031DSKR",
       "produkt": "https://www.ti.com/product/TPS63031/part-details/TPS63031DSKR",
       "datenblatt": "https://www.ti.com/lit/ds/symlink/tps63031.pdf",
-      "dokument": "SLVS696D, Rev. D, April 2020, Abschnitte 7.1 und 7.3 sowie Package Option Addendum",
-      "technik": "DSK, 10 Anschlüsse. Empfohlene Eingangsspannung 1,8 bis 5,5 V (S. 4). Die absolute Grenze von 7 V ist kein Betriebswert.",
-      "zuverlaessigkeit": "Die Umgebung darf laut Abschnitt 7.3 höchstens 85 °C erreichen. Die 125 °C beziehen sich auf die Sperrschicht im Chip. Die tatsächliche thermische Reserve und die geforderte Lebensdauer sind ohne Last- und Temperaturprofil offen.",
-      "lebenszyklus": "ACTIVE laut TI. Daraus folgt keine Lagerzusage für fünf Stück.",
-      "grund": "Die Bestückungsliste nennt genau diese Variante. Eine Herstellerrolle enthält 3.000 Stück; für fünf Teile erst den Preis für einen Gurtabschnitt prüfen. Die kleinere DSKT-Rolle ist keine unabhängige zweite Bauteilquelle.",
+      "dokument": "SLVS696D, Rev. D, April 2020, sections 7.1 and 7.3 and Package Option Addendum",
+      "technik": "DSK, 10 pins. Recommended input voltage 1.8 to 5.5 V (p. 4). The 7 V absolute maximum is not an operating value.",
+      "zuverlaessigkeit": "Section 7.3 limits ambient temperature to 85 °C. The 125 °C limit applies to the junction. Thermal margin and service life remain unverified without load and temperature profiles.",
+      "lebenszyklus": "ACTIVE according to TI. This does not guarantee stock of five units.",
+      "grund": "The assembly list specifies this exact variant. A factory reel holds 3,000 units; check cut-tape pricing for five pieces first. The smaller DSKT reel is not an independent second source.",
       "belege": {
-        "Bestückung U3": "https://github.com/openai/community-plugins/blob/main/plugins/physical-engineering/references/lantern-65-studio/placements.csv",
-        "TI-Vertriebspartner": "https://www.ti.com/en-us/support/faqs/purchasing-online/authorized-distributors",
-        "Andere Verpackung": "https://www.ti.com/product/TPS63031/part-details/TPS63031DSKT"
+        "U3 placement": "https://github.com/openai/community-plugins/blob/main/plugins/physical-engineering/references/lantern-65-studio/placements.csv",
+        "TI distributors": "https://www.ti.com/en-us/support/faqs/purchasing-online/authorized-distributors",
+        "Other packaging": "https://www.ti.com/product/TPS63031/part-details/TPS63031DSKT"
       },
       "angebote": [
         {
           "anbieter": "DigiKey",
           "nummer": null,
           "url": "https://www.digikey.de/de/products/detail/texas-instruments/TPS63031DSKR/2048021",
-          "stand": "18.12.2026 · Abrufversuch",
+          "stand": "18.12.2026 · Retrieval attempt",
           "moq": null,
           "schritt": null,
           "lager": null,
           "staffeln": {},
-          "hinweis": "Prüflink. Direkter Abruf gesperrt; keine bestätigten Konditionen."
+          "hinweis": "Link for verification. Direct access blocked; terms unconfirmed."
         },
         {
           "anbieter": "Mouser",
           "nummer": null,
           "url": "https://www.mouser.de/ProductDetail/Texas-Instruments/TPS63031DSKR?qs=ptj1V1atRApEDiB8KPHu8g%3D%3D",
-          "stand": "18.12.2026 · Abrufversuch",
+          "stand": "18.12.2026 · Retrieval attempt",
           "moq": null,
           "schritt": null,
           "lager": null,
           "staffeln": {},
-          "hinweis": "Prüflink. Direkter Abruf gesperrt; Suchtreffer sind keine aktuelle Preis- oder Lieferzusage."
+          "hinweis": "Link for verification. Direct access blocked; search snippets do not confirm current pricing or availability."
         }
       ]
     }

@@ -1,16 +1,18 @@
 ---
 name: grill-the-spec
-description: Interview for PCB requirements, define black-box I/O and turn acceptance limits into a test plan. Für Pflichtenheft, Schnittstellen und Abnahmekriterien.
+description: Interview for PCB requirements, define black-box inputs and outputs, or turn acceptance limits into a test plan.
 ---
 
-# Anforderungen klären · 01
+# Define requirements · 01
 
-Wende zuerst [Review und Wiedereinstieg](../board-meeting/review.md) an. Lies Auftrag, vorhandene Anforderungen, Gehäusedaten und zugängliche Schnittstellenspezifikationen. Trenne vorgegebene Werte, belegte Fakten und Vorschläge. Frage nur nach entscheidenden Lücken der **aktuellen** Runde; erkläre die Auswirkung und empfehle eine Option mit Grund. Keine Sicherheitsannahmen.
+Default to English. If the user writes in another language, reply in that language.
 
-Bearbeite **eine** der folgenden Vorlagen in `01_Konzept`:
+Apply [review and resume](../board-meeting/review.md) first. Read the brief, existing requirements, enclosure data and available interface specifications. Separate constraints, verified facts and proposals. Ask only about important gaps in the **current** round. Explain their impact and recommend an option with reasons. Never assume safety limits.
 
-- **01a Zweck und Funktionen:** Beschreibe Nutzer, Einsatzfall, beobachtbares Ziel und Ausschlüsse in wenigen Sätzen. Trenne Muss-Funktionen von Wünschen. Zeige bei konkurrierenden Zielen, welche Funktion sich durch Priorisierung ändert. Halt vor der Schnittstellenauslegung.
-- **01b Blackbox:** Aus dem akzeptierten Zweck je Anschluss Richtung, Gegenstelle, Signalbereich, Protokoll, Zeitverhalten und Zustand bei Ausfall ableiten. Für jede Energiequelle Bereich, Stromgrenze, Start, Lastspitzen und mögliche Rückspeisung erfassen. Einbauraum und Umgebung begrenzen. Liefere eine Grenztabelle ohne interne Topologie. Als Nächstes nur den [Alternativenvergleich](../block-builder/SKILL.md) vorschlagen.
-- **01e Spezifikation und Prüfplan:** Nach akzeptiertem Blockbild jedem Muss eine stabile ID geben. Verknüpfe Betriebsfall, Messpunkt, Größe, Einheit, zulässiges Intervall, Unsicherheit, Methode, Abbruch- und Bestehenskriterium. Plane Blocktests vor Integration. Beispiel: `PWR-01` am Sensorpin während der Erfassung, gesamtes Messintervall innerhalb der **vereinbarten** Grenzen. Trage offene Tests in `Pruefplan.csv` ein.
+Prepare **one** result in `01_Konzept`:
 
-Bei widersprüchlichen Grenzen oder einem nicht prüfbaren Muss genau diese Lücke vorlegen. **STOPP** nach der aktuellen Vorlage, auch wenn bereits alle Antworten vorliegen.
+- **01a Purpose and features:** Describe users, use case, observable goal and exclusions in a few sentences. Separate essential features from preferences. Explain which features a trade-off affects. Stop before defining interfaces.
+- **01b Black box:** From the accepted purpose, list each port's direction, counterpart, signal range, protocol, timing and failure state. For each power source, record range, current limit, startup, peaks and possible backfeeding. Include space and environmental constraints. Provide an interface table without internal topology. Propose only the [alternatives comparison](../block-builder/SKILL.md) next.
+- **01e Specification and test plan:** After acceptance of the block diagram, assign stable IDs to mandatory requirements. Link operating condition, test point, quantity, unit, limits, uncertainty, method, abort and pass criteria. Plan block tests before integration. Example: for `PWR-01` at the sensor pin during acquisition, the entire measurement interval must fit within the **agreed** limits. Add open tests to `Pruefplan.csv`.
+
+Present conflicting limits or an untestable requirement as a gap. **STOP** after the current result, even if all inputs are known.

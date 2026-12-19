@@ -1,16 +1,18 @@
 ---
 name: net-detective
-description: Create or inspect PCB schematics, trace pin-to-net connections and interpret ERC in KiCad or Altium. Für Schaltplan, Pinbelegung und Netzliste.
+description: Create or inspect PCB schematics, trace pin-to-net connections and interpret ERC in KiCad or Altium.
 ---
 
-# Schaltung und Verbindungen · 03
+# Circuit and connections · 03
 
-Lies zuerst [Review und Wiedereinstieg](../board-meeting/review.md) und [Schaltung und EDA](../pcb-design-workflow/Praxis.md#schaltung-und-eda). Nutze Blockbild, Dimensionierung, genaue Bauteilvarianten, Symbolbibliothek sowie Stecker- und Gegenstückzeichnung derselben Revision.
+Default to English. If the user writes in another language, reply in that language.
 
-Wähle nur den beauftragten Befund:
+Read [review and resume](../board-meeting/review.md) and [circuit design and EDA](../pcb-design-workflow/Praxis.md#circuit-design-and-eda) first. Use the block diagram, calculations, exact part variants, symbol library and connector and mating drawings from the same revision.
 
-- **Schaltungsblock:** Ordne Versorgung, Referenz, Schutz, Abblockung, Reset, Boot-Pegel und Testpunkte zu. Prüfe unversorgte Zustände und Rückspeisung. Bearbeite nur eine freigegebene Kopie im passenden Editor; sonst liefere eine Verbindungstabelle und markiere die EDA-Umsetzung offen.
-- **Signalweg:** Verfolge Funktion → Datenblattpin → Symbolnummer → hierarchisches Netz → Pad → Steckkontakt → Gegenstück. Unterscheide Stecker- und Kabelansicht. Prüfe Richtung, Pegel, [Rückweg](../board-meeting/references/ground-control.md), versteckte Versorgungspins, NC-Vorgaben und Pin-1-Markierung unabhängig vom Netznamen.
-- **ERC:** Bewerte einen zur Revision gehörenden Lauf einschließlich Warnungen, Ausnahmen und unverbundener Pins. Ordne jeden Befund einer Referenz, Ursache und Nachprüfung zu. Ohne Lauf nur manuelle Prüfung ausweisen.
+Address only the requested result:
 
-Lege den jeweiligen Stand in `03_Schaltplan` mit Blatt, Referenz, Pin und Quelle ab. Ungeklärte Pins, Versorgung oder Bibliothekszuordnung blockieren die Abnahme. **STOPP** vor einer separaten Korrektur oder Folgeprüfung.
+- **Circuit block:** Map power, reference, protection, decoupling, reset, boot levels and test points. Check unpowered states and backfeeding. Edit only an authorized copy in the appropriate editor. Otherwise provide a connection table and mark EDA implementation pending.
+- **Signal path:** Trace function → datasheet pin → symbol number → hierarchical net → pad → contact → counterpart. Distinguish connector and cable views. Check direction, levels, [return path](../board-meeting/references/ground-control.md), hidden power pins, NC requirements and pin 1 independently of the net name.
+- **ERC:** Assess a run matching the revision, including warnings, exclusions and unconnected pins. Map each finding to a reference, cause and retest. Without a run, report only a manual review.
+
+Save the result in `03_Schaltplan` with sheet, reference, pin and source. Unresolved pins, power or library mappings block acceptance. **STOP** before a separate fix or follow-up test.

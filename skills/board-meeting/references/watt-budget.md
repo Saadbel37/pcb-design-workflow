@@ -1,10 +1,10 @@
-# Leistungsbilanz
+# Power budget
 
-Erstelle pro Betriebsfall eine Tabelle `Quelle → Wandler → Schiene → Last | U-Bereich | I | Dauer/Tastgrad | P | Reserve | Beleg`. Trenne Schlaf, Normalbetrieb, Start und gleichzeitige Spitzen. Unbekannte Lasten offen statt mit null ansetzen.
+Build a table per operating mode: `source → converter → rail → load | voltage range | current | duration/duty cycle | power | margin | evidence`. Separate sleep, normal operation, startup and simultaneous peaks. Leave unknown loads open rather than using zero.
 
-1. Addiere nur Ströme derselben Schiene. Dokumentiere, welche Lasten zeitgleich aktiv sein können. Prüfe den maximalen Momentanstrom gegen Quelle, Schutz, Stecker, Leiterbahn und Wandler; nutze den zeitlichen Mittelwert für Energiebedarf, nicht für Spitzengrenzen.
-2. Rechne von den Lasten zur Quelle. Bei Gleichstrom gilt `P = U × I`. Beim Schaltwandler `P_in = P_out / η` mit belegtem Wirkungsgrad am Betriebspunkt. Berücksichtige Eigenbedarf nur, soweit nicht bereits enthalten. Beim Linearregler `P_V = (U_in − U_out) × I_out + U_in × I_GND` für den einfachen Dreipol. Wandlerverluste nicht doppelt zählen.
-3. Prüfe Spannung am Verbraucher nach Leitungsverlusten in Hin- und Rückweg (`ΔU = I × R`). Vergleiche minimale Eingangsspannung unter Last mit Ausgang plus erforderlicher Reglerreserve. Prüfe Verlustleistung separat bei hohem Eingang. Für einen Kondensator gilt `I = C × dU/dt`; ohne Hochlaufzeit ist der Einschaltstrom daraus nicht bestimmbar.
-4. Plausibilisiere stationär: Eingangsleistung entspricht Lasten plus Verlusten. Bei Transienten die Änderung gespeicherter Energie mitbilanzieren. Gib den begrenzenden Pfad und kleinste Reserve je Fall an.
+1. Sum currents only on the same rail. Document which loads can coincide. Check peak current against the source, protection, connector, track and converter. Use average power for energy estimates, not for peak limits.
+2. Work upstream from the loads. For DC use `P = V × I`. For a switching converter use `P_in = P_out / η` with efficiency supported at the operating point. Add internal consumption only if not already included. For a simple three-terminal linear regulator use `P_loss = (V_in − V_out) × I_out + V_in × I_GND`. Avoid double-counting losses.
+3. Check load voltage after forward and return drops (`ΔV = I × R`). Compare minimum input under load against output plus required headroom. Check losses separately at high input. For a capacitor `I = C × dV/dt`; without a ramp rate this does not establish inrush current.
+4. At steady state, check that input power equals load power plus losses. Include stored energy changes during transients. Report the limiting path and smallest margin per mode.
 
-Beispiel ohne Eigenstrom: `5 V × 0,1 A = 0,50 W` Eingang, `3,3 V × 0,1 A = 0,33 W` Last, `0,17 W` Verlust. Das belegt keine [Temperaturreserve](keep-it-cool.md).
+Example ignoring internal current: `5 V × 0.1 A = 0.50 W` input, `3.3 V × 0.1 A = 0.33 W` load and `0.17 W` loss. This does not establish [thermal margin](keep-it-cool.md).

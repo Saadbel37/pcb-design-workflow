@@ -1,12 +1,12 @@
-# Nachweise beurteilen
+# Evaluate evidence
 
-Beginne mit einer konkreten Behauptung und einer Muss-ID. Erfasse `Soll | Betriebsfall | Art | Quelle und Fundstelle | Stand | Ergebnis | Unsicherheit | Urteil`. Prüfe, ob die Quelle genau diese Behauptung trägt.
+Start with a specific claim and requirement ID. Record `target | operating condition | type | source and location | version | result | uncertainty | verdict`. Check whether the source supports that exact claim.
 
-- **Bauteil:** Hersteller, vollständige Bestellnummer, Gehäuse, Dokumentrevision, Seite/Tabelle und Testbedingungen abgleichen. Trenne garantierte Betriebswerte, typische Kurven und absolute Belastungsgrenzen. Händlerangebot mit Region und Datum belegt keine elektrische Eigenschaft.
-- **Rechnung:** Ansatz, Einheiten, Toleranzen und unabhängige Plausibilitätskontrolle festhalten. Die konkrete Annahme benennen, die das Urteil ändern könnte.
-- **Simulation oder EDA:** Eingabestand, Modellgrenzen, Version, Einstellungen, Log und Rohdaten bzw. vollständigen Bericht prüfen. Ein Screenshot, installierte Software oder ein geplanter Lauf belegt keine bestandene Prüfung.
-- **Messung:** Prüfling, Firmware, Aufbau, Gerät, Messpunkt, Bezug, vollständiges Zeitfenster, Rohdaten und absolute Unsicherheit dokumentieren. Nur unter vergleichbaren Bedingungen mit der Vorhersage vergleichen.
+- **Part:** Match manufacturer, full orderable number, package, document revision, page/table and test conditions. Separate guaranteed operating values, typical curves and absolute ratings. A dated regional offer does not establish electrical performance.
+- **Calculation:** Record approach, units, tolerances and an independent cross-check. Identify an assumption that could change the verdict.
+- **Simulation or EDA:** Check input revision, model limits, version, settings, log and raw data or full report. A screenshot, installed software or planned run does not prove a pass.
+- **Measurement:** Record unit under test, firmware, setup, instrument, test point, reference, full time window, raw readings and absolute uncertainty. Compare predictions only under equivalent conditions.
 
-Bei inklusiven Grenzwerten bewerte das ganze Intervall `Ist ± Unsicherheit`: vollständig innen `OK`, vollständig außerhalb `FEHLER`, sonst `OFFEN`. `3,21 ± 0,02 V` überlappt die Untergrenze `3,20 V` und bleibt offen. Fehlende Pflichtbelege oder ungeklärte Quellenkonflikte verhindern ein `OK`; nachgewiesene Fehler sichtbar halten.
+For inclusive limits assess the entire interval `reading ± uncertainty`: wholly inside `OK`, wholly outside `FEHLER`, otherwise `OFFEN`. `3.21 ± 0.02 V` overlaps the `3.20 V` minimum and stays open. Missing mandatory evidence or unresolved source conflicts prevent `OK`. Keep proven failures visible.
 
-Verlinke den lokalen Bericht nach den [Protokollregeln](../../pcb-design-workflow/Praxis.md#protokoll). Prüfe bei Änderungen die Übertragbarkeit bis zur betroffenen Anforderung. Ein fachliches Urteil ist keine Nutzerentscheidung.
+Link the local report per the [record rules](../../pcb-design-workflow/Praxis.md#project-records). After changes, reassess applicability all the way back to the requirement. A technical verdict is not user approval.

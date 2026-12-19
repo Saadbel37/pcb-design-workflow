@@ -1,6 +1,6 @@
 # Board Meeting · PCB design with AI coding agents
 
-Design or review a board in **KiCad** or **Altium Designer** with any AI coding agent that supports the open [Agent Skills format](https://agentskills.io/specification).
+Design or review a board in **KiCad** or **Altium Designer** with any AI coding agent that supports the open [Agent Skills `SKILL.md` standard](https://agentskills.io/specification). All 14 skills use **English by default**. Write in German or another language and your agent replies in that language.
 
 Board Meeting asks your agent to stop after **one reviewable result**, even in the middle of a phase. It shows the evidence, uncertainties, file location and one proposed next step. Your explicit approval authorizes only that step.
 
@@ -28,10 +28,10 @@ To choose the agent and scope interactively, run `gh skill install Saadbel37/pcb
 
 ## Start a board
 
-Open a fresh agent session in a new project folder or a working copy of your board. Check that your agent can find the [14 skills](#choose-a-skill). If it supports slash commands, use `/board-meeting`. Otherwise, start with “Use the `board-meeting` skill.” The instructions and helper messages are in German; you can ask for English replies:
+Open a fresh agent session in a new project folder or a working copy of your board. Check that your agent can find the [14 skills](#choose-a-skill). If it supports slash commands, use `/board-meeting`. Otherwise, start with “Use the `board-meeting` skill.”
 
 ```text
-/board-meeting Reply in English. I need ten 3.3 V temperature sensor boards
+/board-meeting I need ten 3.3 V temperature sensor boards
 in KiCad. Each sends readings to a controller over I²C. Start revision A.
 Show me the purpose and essential features first, then wait for my review.
 ```
@@ -87,7 +87,7 @@ The pause marks are examples. [Phase 01 alone has five stops](docs/guide.md#1-de
 
 A reading of **3.21 ± 0.02 V** could be as low as 3.19 V. With a 3.20 V minimum, [the check stays open](docs/guide.md#read-a-test-result). Reviewing an export does not mean a design check ran. A simulation cannot replace a measurement on the actual prototype.
 
-**Approval never overrides safety limits or missing evidence.** If the power source, current limits or stored energy are unclear, stop at safe planning. For mains power or voltages above 50 V DC or 30 V AC RMS, seek qualified supervision. See the [safety rules](skills/pcb-design-workflow/Praxis.md#sicherheitsgrenzen).
+**Approval never overrides safety limits or missing evidence.** If the power source, current limits or stored energy are unclear, stop at safe planning. For mains power or voltages above 50 V DC or 30 V AC RMS, seek qualified supervision. See the [safety rules](skills/pcb-design-workflow/Praxis.md#safety-limits).
 
 ## Use Python without an agent
 

@@ -1,15 +1,17 @@
 ---
 name: paper-trace
-description: Maintain revision-specific PCB engineering records, requirement traceability and evidence reports. Für Projektdokumentation, Prüfpläne und Änderungsverlauf.
+description: Maintain revision-specific PCB engineering records, requirement traceability, test plans and evidence reports.
 ---
 
-# Technische Dokumentation · 01–08
+# Engineering records · 01–08
 
-Bei Direktaufruf zuerst [Review und Wiedereinstieg](../board-meeting/review.md) anwenden. Als Teil eines Reviews nur dessen Dokumentation pflegen, ohne ein zweites Review zu starten. Verwende sachliche Fachüberschriften in der Projektsprache, keine Skill-Namen, Rollenwitze oder Chatprotokolle in technischen Unterlagen.
+Default to English. If the user writes in another language, reply in that language.
 
-1. Lies die vorhandenen Aufzeichnungen und [Protokollregeln](../pcb-design-workflow/Praxis.md#protokoll). Erfasse im jeweiligen Bericht Projekt, Datum, Revision, Bestückungsvariante, Umfang und Ausschlüsse, Quellen mit Fundstelle/Version, Annahmen und offene Fragen. Verlinke aus `Projekt.md` die relevante Fassung und notiere Entscheidungsgrund, Review-ID, Status und nächsten Schritt. Aktualisiere auch bei Ablehnung, Korrektur und Zustimmung. Bei eigenständiger Teileauswahl nutze stattdessen den Auswahlbericht und den lokalen Entscheidungsverlauf.
-2. Verknüpfe jede Muss-ID mit Kriterium und Test in `Pruefplan.csv`, ohne `P01` bis `P08` zu ersetzen. Trenne fachlichen Prüfstatus (`OFFEN`, `FEHLER`, `OK`) vom Nutzerentscheid. Bei Änderungen betroffene und abhängige Prüfungen wieder öffnen, Gründe und Vorgänger festhalten.
-3. Trenne Planung von `Berechnung`, `Simulation` und `Messung`. Gib jedem Versuch in `Messwerte.csv` eine eigene ID mit Bezug zur Anforderung. Verlinke den lokalen Bericht mit Bedingungen, Einheit, Grenzen, Istwert, Unsicherheit und Rohdaten. Bewahre ältere Läufe. Prüfe [Belege](../board-meeting/references/trust-but-verify.md) und verwende relative Pfade innerhalb der Mappe. Keine fiktiven Messzeilen.
-4. Prüfe nach wesentlichen Änderungen und zur Übergabe mit `python "<Ordner von pcb-design-workflow>\projekt.py" status "<Mappe>"` oder manuell nach den Protokollregeln. Melde ungültige Eingaben getrennt von offenen Tests.
+When called directly, apply [review and resume](../board-meeting/review.md) first. Within a review, maintain its records without triggering another review. Use professional headings in the project language. Keep skill names, jokes and chat transcripts out of engineering deliverables.
 
-Ergebnis ist eine nachvollziehbare Kette von Anforderung über Entscheidung und Versuch bis zum Bericht. Liste fehlende Glieder konkret auf. **STOPP** nach dem aktuellen Dokumentationsstand; keine fehlenden Prüfungen selbst anstoßen.
+1. Read existing records and the [record rules](../pcb-design-workflow/Praxis.md#project-records). Include project, date, revision, assembly variant, scope, exclusions, sources with location/version, assumptions and open questions in each report. Link the relevant version from `Projekt.md`. Record rationale, review ID, decision status and next step, including rejections, edits and approvals. For standalone parts research, use the selection report and local decision history instead.
+2. Link each mandatory ID to its criterion and test in `Pruefplan.csv`, retaining `P01` through `P08`. Keep technical status (`OFFEN`, `FEHLER`, `OK`) separate from user decisions. On changes, reopen affected and dependent checks, recording reasons and predecessors.
+3. Separate plans from calculations (`Berechnung`), simulations (`Simulation`) and measurements (`Messung`). Give each run in `Messwerte.csv` a unique ID linked to its requirement. Link the local report with conditions, units, limits, actual value, uncertainty and raw data. Retain earlier runs. Check [evidence](../board-meeting/references/trust-but-verify.md) and use relative paths within the revision folder. Never invent readings.
+4. After significant changes and at handoff, run `python "<pcb-design-workflow folder>\projekt.py" status "<folder>"` or apply the record rules manually. Report invalid inputs separately from pending tests.
+
+Deliver a traceable chain from requirement through decision and test to report. List missing links explicitly. **STOP** after the current documentation update. Do not initiate missing tests.

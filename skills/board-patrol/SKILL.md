@@ -1,14 +1,16 @@
 ---
 name: board-patrol
-description: Review a PCB against its requirements, trace design changes or check readiness for fabrication. Für Design Review, Fehlermöglichkeiten und Nachprüfung.
+description: Review a PCB against its requirements, trace design changes or check readiness for fabrication.
 ---
 
-# Entwurfsprüfung · 06
+# Design review · 06
 
-Lies zuerst [Review und Wiedereinstieg](../board-meeting/review.md). Fixiere Revisions- und Variantenstand, Prüfumfang, ursprüngliche Spezifikation und Änderungen. Trenne geplante Prototyptests von den Nachweisen, die **vor** Fertigung erforderlich sind.
+Default to English. If the user writes in another language, reply in that language.
 
-1. Erstelle für den beauftragten Umfang eine Matrix `ID | Soll | Quelle | Befund | Risiko | Nachprüfung`. Prüfe [Nachweisqualität](../board-meeting/references/trust-but-verify.md) statt übernommener Häkchen.
-2. Verfolge kritische Funktionen unabhängig über Datenblatt, Symbol, Netz, Pad, BOM, Polung und Stecker bis zur Gegenstelle. Gleiche tatsächliche Variante, DNP, Pin 1, ERC/DRC-Ausnahmen und Schaltplan-Layout-Parität ab. Prüfe Leistungs- und Temperaturreserve, Rückwege, Passung, Fertigbarkeit und Prüfzugang, soweit betroffen.
-3. Prüfe [Fehlerfälle](../board-meeting/references/murphys-law.md). Bei Bedarf prüfe die Erkennung einer vertauschten Zuordnung ausschließlich in einer Testkopie. Verknüpfe jeden Befund mit Fundort, Auswirkung, Abhilfe und reproduzierbarem Wiederholungstest.
+Read [review and resume](../board-meeting/review.md) first. Fix the revision, variant, scope, original specification and changes under review. Separate planned prototype tests from evidence required **before** fabrication.
 
-Liefere den Bericht in `06_Review` mit abgedeckten und ungeprüften IDs. Ein fehlendes Pflichtdokument oder verletztes Muss blockiert die entsprechende Freigabe. **STOPP** beim Bericht. Änderung, erneute Prüfung und Freigabe sind eigene Entscheidungen.
+1. Build a matrix for the requested scope: `ID | target | source | finding | risk | retest`. Check [evidence quality](../board-meeting/references/trust-but-verify.md) instead of relying on existing checkmarks.
+2. Trace critical functions independently through datasheet, symbol, net, pad, BOM, polarity and connector to the mating part. Check actual variant, DNP, pin 1, ERC/DRC exceptions and schematic-layout parity. Assess power and thermal margins, return paths, fit, manufacturability and test access where relevant.
+3. Consider [failure cases](../board-meeting/references/murphys-law.md). If needed, test detection of swapped assignments only in a test copy. Link each finding to a location, impact, remedy and reproducible retest.
+
+Deliver the report in `06_Review` with covered and unchecked IDs. Missing mandatory evidence or a violated requirement blocks the corresponding release. **STOP** at the report. Correction, retest and release are separate decisions.

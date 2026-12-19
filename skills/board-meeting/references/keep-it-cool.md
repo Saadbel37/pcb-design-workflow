@@ -1,9 +1,9 @@
-# Thermische Reserve
+# Thermal margin
 
-Erfasse Verlustleistung je Betriebsfall, Umgebung am Bauteil, Gehäuse, Kupferfläche und -dicke, Lagen, thermische Vias, Montage, Luftstrom und benachbarte Wärmequellen. Verwende die Verlustleistung des Bauteils, nicht die an die Last abgegebene Leistung.
+Record dissipation by operating mode, local ambient temperature, package, copper area and thickness, stack-up, thermal vias, mounting, airflow and nearby heat sources. Use the part's dissipation, not power delivered to the load.
 
-1. Vergleiche den tatsächlichen Aufbau mit der Testplatine und den Randbedingungen der Herstellerangabe. `RθJA` ist keine vom Aufbau unabhängige Gehäusekonstante. Bei passender stationärer Näherung gilt `T_j ≈ T_a + P_V × RθJA`. Nenne Modellgrenzen und Unsicherheit. Bei abweichender Platine nur als Szenario ausweisen.
-2. Leite für `P_V > 0` die erforderliche Obergrenze `RθJA ≤ (T_j,Ziel − T_a,max) / P_V` ab. Das Ziel folgt aus zulässigem Betrieb, Derating und geforderter Reserve, nicht aus der Abschaltschwelle. Liegt es bereits unter der Umgebung, ist passive Kühlung auf Umgebung allein unzureichend.
-3. Prüfe Pulse mit passender transienter thermischer Impedanz, Dauer, Wiederholrate und Ausgangstemperatur. Ersetze `RθJA` weder durch `RθJC` noch durch einen Charakterisierungsparameter. Oberflächentemperatur ist nicht automatisch Sperrschichttemperatur.
+1. Compare the actual assembly with the manufacturer's test board and conditions. `RθJA` depends on the board and environment. For a suitable steady-state approximation use `T_j ≈ T_a + P_loss × RθJA`. State model limits and uncertainty. Treat a different board as a scenario only.
+2. For `P_loss > 0`, derive the required upper bound `RθJA ≤ (T_j,target − T_a,max) / P_loss`. Set the target from operating limits, derating and required margin, not shutdown temperature. If the target is below ambient, passive cooling to ambient alone cannot meet it.
+3. Assess pulses using appropriate transient thermal impedance, duration, repetition rate and starting temperature. Do not substitute `RθJC` or a characterization parameter for `RθJA`. Surface temperature is not necessarily junction temperature.
 
-Liefere `Fall | Verlust | Aufbau/Quelle | Temperaturbereich | Ziel | Reserve | offene Validierung`. Ohne belastbaren Wärmeweg bleibe bei der erforderlichen Grenze und benenne den fehlenden Nachweis. Prüfe bei Sensoren auch den durch Eigenerwärmung verursachten Messfehler.
+Report `case | loss | setup/source | temperature range | target | margin | remaining validation`. Without a defensible thermal path, report the required bound and missing evidence. For sensors also assess measurement error from self-heating.

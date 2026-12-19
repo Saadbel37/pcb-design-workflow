@@ -8,19 +8,19 @@ This guide follows “use 3.3 V” from a design request to a test on the finish
 
 Use any AI coding agent that supports the open [Agent Skills format](https://agentskills.io/specification). The examples use slash commands. If your agent starts skills by name, replace `/board-meeting` with “Use the `board-meeting` skill” and do the same for other skills.
 
-The skill instructions and helper messages are in German. The prompts below ask your agent to explain the work in English. Keep the skill names, file names and column headings exactly as shown.
+The skills use **English by default**. Write in German or another language and your agent replies in that language. The Python helpers use English messages. For compatibility with existing projects, keep the original command names, folder and file names, CSV headers, JSON keys and status codes exactly as shown.
 
 **For a new KiCad board**, open an empty project folder and try this prompt:
 
-> /board-meeting Explain each step in simple English. I want to build ten temperature sensor boards in KiCad. Each board runs on 3.3 V and sends readings to a controller over I²C. Start with revision A. Guide me through all eight steps, one decision at a time.
+> /board-meeting I want to build ten temperature sensor boards in KiCad. Each board runs on 3.3 V and sends readings to a controller over I²C. Start with revision A. Guide me through all eight steps, one decision at a time.
 
 **For an existing Altium board**, open a working copy of the project and try:
 
-> /pcb-design-workflow Reply in simple English. Review revision B of my Altium Designer board with the standard set of parts fitted. Read the existing reports. Tell me what has passed, what is still open, and which check to do next. Leave the original files unchanged.
+> /pcb-design-workflow Review revision B of my Altium Designer board with the standard set of parts fitted. Read the existing reports. Tell me what has passed, what is still open, and which check to do next. Leave the original files unchanged.
 
 **For parts only**, give your agent a parts list or a set of requirements:
 
-> /pcb-bauteilauswahl Reply in English. Compare temperature sensors for ten boards plus two spares. Check the voltage range, package and availability. Link the manufacturer’s datasheet for each candidate and flag anything you cannot verify.
+> /pcb-bauteilauswahl Compare temperature sensors for ten boards plus two spares. Check the voltage range, package and availability. Link the manufacturer’s datasheet for each candidate and flag anything you cannot verify.
 
 For a standalone comparison, look under `Bauteile` rather than `02_Bauteile`. For a single check you can also call a specialist directly, for example `/net-detective Trace SDA from the sensor to the cable connector.`
 
@@ -59,7 +59,7 @@ Check the manufacturer's data sheet first. Can the sensor work across the full v
 
 Ten boards with one sensor each plus two spares need **12 sensors**. If a supplier only sells packs of eight, you pay for **16 sensors**. Check that they can arrive on time, then compare the cost of the full order. If you cannot confirm the price or stock level, leave it open rather than entering zero.
 
-In `02_Bauteile`, the parts skill saves the decision in `Auswahl.md`, supplier offers in `Angebote.csv`, and source links for each part. See the [selection guide](../skills/pcb-bauteilauswahl/Auswahlhilfe.md) and a [sample record for a voltage regulator](../skills/pcb-bauteilauswahl/Beispiel.json) (both in German).
+In `02_Bauteile`, the parts skill saves the decision in `Auswahl.md`, supplier offers in `Angebote.csv`, and source links for each part. See the [selection guide](../skills/pcb-bauteilauswahl/Auswahlhilfe.md) and a [sample record for a voltage regulator](../skills/pcb-bauteilauswahl/Beispiel.json).
 
 ### 3. Draw the circuit
 
@@ -184,4 +184,4 @@ Keep revision A and start a separate folder for revision B. Log the reason, affe
 
 If only a limit changed, you may be able to compare the original raw readings with the new limit under the same conditions. A new sensor needs new checks on the changed board. Repeat the original failure case and test nearby functions. If the fix affects another check, reopen that check too.
 
-For more detail, see the [design, safety, and test guide](../skills/pcb-design-workflow/Praxis.md) (in German).
+For more detail, see the [design, safety, and test guide](../skills/pcb-design-workflow/Praxis.md).
