@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="576" viewBox="0 0 960 576" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed collaboration: choosing a linear regulator</title>
+  <desc id="desc">Part-scout supplies the datasheet. Ohms-lawyer uses watt-budget to estimate 0.17 watts of loss and keep-it-cool to check the thermal assumptions. Paper-trace links both findings. The user reviews the next check, not a purchase.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #415b5d }
+    .label { font-size: 21px; font-weight: bold; fill: #173537 }
+    .role { font-size: 20px; font-weight: bold; fill: #09675f }
+    .wire { fill: none; stroke: #096e65; stroke-width: 2.5; stroke-linejoin: round }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#096e65"/>
+    </marker>
+  </defs>
+  <rect width="960" height="576" rx="16" fill="#f8f9f5"/>
+  <text x="32" y="45" style="font-size:26px;font-weight:bold;fill:#173537">Will this regulator run too hot?</text>
+  <text x="928" y="43" text-anchor="end" style="font-weight:bold;fill:#904317">PROPOSED EXAMPLE</text>
+  <g text-anchor="middle">
+    <text class="label" x="110" y="115">5 V input</text>
+    <path class="wire" d="M180 108H343M617 108H742" marker-end="url(#arrow)"/>
+    <circle cx="180" cy="108" r="5" fill="#096e65"/>
+    <rect x="343" y="78" width="274" height="60" rx="6" fill="#173537"/>
+    <text x="480" y="115" style="font-size:22px;font-weight:bold;fill:white">Linear regulator</text>
+    <text class="label" x="840" y="103">3.3 V output</text>
+    <text x="840" y="129">100 mA load</text>
+    <path class="wire" d="M480 138v15m-15 0h30m-25 6h20m-15 6h10"/>
+  </g>
+  <path d="M32 187H928" stroke="#c3d4ce" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text class="role" x="480" y="221">part-scout</text>
+    <text x="480" y="247">Find the manufacturer’s datasheet for the exact package.</text>
+    <path class="wire" d="M480 260v16H249v26" marker-end="url(#arrow)"/>
+    <path class="wire" d="M480 276H711v26" marker-end="url(#arrow)"/>
+    <circle cx="480" cy="276" r="4.5" fill="#096e65"/>
+    <rect x="32" y="310" width="434" height="111" rx="9" fill="#deeee8"/>
+    <rect x="494" y="310" width="434" height="111" rx="9" fill="#fff0dc"/>
+    <text class="role" x="249" y="342">ohms-lawyer + watt-budget</text>
+    <text class="label" x="249" y="374">(5 − 3.3) V × 0.10 A = 0.17 W</text>
+    <text x="249" y="402">Ignores the regulator’s own current.</text>
+    <text x="711" y="342" style="font-size:20px;font-weight:bold;fill:#904317">ohms-lawyer + keep-it-cool</text>
+    <text class="label" x="711" y="374">Thermal check still open</text>
+    <text x="711" y="402">Does the copper area match the test board?</text>
+    <path class="wire" d="M711 421v32H249M249 421v53" marker-end="url(#arrow)"/>
+    <circle cx="249" cy="453" r="4.5" fill="#096e65"/>
+  </g>
+  <text class="role" x="48" y="510">paper-trace</text>
+  <text x="48" y="539">Link the source, estimate and open check.</text>
+  <path class="wire" d="M427 520H529" marker-end="url(#arrow)"/>
+  <text class="label" x="563" y="510">Your review</text>
+  <text x="563" y="539">Decide whether to check the board area.</text>
+</svg>

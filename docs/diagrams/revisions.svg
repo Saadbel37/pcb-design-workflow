@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="564" viewBox="0 0 960 564" role="img" aria-labelledby="title desc">
+  <title id="title">A sensor replacement: preserve revision A and reopen affected checks in B</title>
+  <desc id="desc">Keep A and its reports intact. In B, follow the changed sensor's pins, footprint and supply needs to downstream checks. Repeat affected tests and review the new evidence. If a check fails, fix it and retest before review.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #415b5d }
+    .label { font-size: 21px; font-weight: bold; fill: #173537 }
+    .key { font-weight: bold; fill: #09675f }
+    .line { fill: none; stroke: #096e65; stroke-width: 3; stroke-linejoin: round }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#096e65"/>
+    </marker>
+  </defs>
+  <rect width="960" height="564" rx="16" fill="#f8f9f5"/>
+  <text x="32" y="45" style="font-size:26px;font-weight:bold;fill:#173537">A new sensor changes more than the parts list</text>
+  <path d="M55 99H905" stroke="#829b99" stroke-width="3"/>
+  <circle cx="56" cy="99" r="22" fill="#455e60"/>
+  <text x="56" y="106" text-anchor="middle" style="fill:white;font-weight:bold;font-size:21px">A</text>
+  <path d="M112 99c62 0 26 101 80 101H775" class="line"/>
+  <circle cx="112" cy="99" r="7" fill="#f8f9f5" stroke="#455e60" stroke-width="3"/>
+  <rect x="273" y="78" width="517" height="43" rx="5" fill="#f8f9f5"/>
+  <text class="label" x="291" y="106">Keep the original design and reports intact.</text>
+  <g fill="#f8f9f5" stroke="#455e60" stroke-width="2.5">
+    <rect x="882" y="93" width="28" height="23" rx="4"/><path d="M888 93v-6a8 8 0 0 1 16 0v6"/>
+  </g>
+  <text class="key" x="32" y="171">New folder</text>
+  <text x="32" y="196">Log the part</text><text x="32" y="220">and its IDs.</text>
+  <circle cx="192" cy="200" r="22" fill="#096e65"/>
+  <text x="192" y="207" text-anchor="middle" style="fill:white;font-weight:bold;font-size:21px">B</text>
+  <text class="label" x="232" y="179">Reopen checks that depend on the sensor</text>
+  <g class="line" marker-end="url(#arrow)">
+    <path d="M244 200v37"/><path d="M504 200v37"/><path d="M775 200v37"/>
+  </g>
+  <g fill="#096e65"><circle cx="244" cy="200" r="5"/><circle cx="504" cy="200" r="5"/><circle cx="775" cy="200" r="5"/></g>
+  <path d="M377 251v88M644 251v88" stroke="#c3d4ce" stroke-width="1.5"/>
+  <text class="label" x="36" y="268">Pin assignment</text>
+  <text x="36" y="298">Trace data and clock from the</text>
+  <text x="36" y="322">schematic to the connector.</text>
+  <text class="label" x="400" y="268">Package</text>
+  <text x="400" y="298">Check pads, orientation</text>
+  <text x="400" y="322">and assembly files.</text>
+  <text class="label" x="667" y="268">Power demand</text>
+  <text x="667" y="298">Revisit the model and</text>
+  <text x="667" y="322">the PWR-01 test.</text>
+  <path class="line" d="M244 349v17h531v-17M504 349v17"/>
+  <path class="line" d="M251 366v31" marker-end="url(#arrow)"/>
+  <rect x="32" y="404" width="403" height="87" rx="10" fill="#deeee8"/>
+  <text class="label" x="53" y="437">Retest revision B</text>
+  <text x="53" y="469">Test the fix and related functions.</text>
+  <path class="line" d="M435 447H519" marker-end="url(#arrow)"/>
+  <rect x="526" y="404" width="402" height="87" rx="10" fill="#deeee8"/>
+  <text class="label" x="547" y="437">Review the new evidence</text>
+  <text x="547" y="469">Close only checks the results support.</text>
+  <path d="M728 491v35H233v-26" fill="none" stroke="#a34c19" stroke-width="2.5"/>
+  <path d="M226 506l7-14 7 14Z" fill="#a34c19"/>
+  <rect x="321" y="510" width="318" height="32" fill="#f8f9f5"/>
+  <text x="480" y="533" text-anchor="middle" style="fill:#904317;font-weight:bold">If a check fails, fix it and repeat.</text>
+</svg>

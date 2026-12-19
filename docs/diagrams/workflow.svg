@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+  <title id="title">From an idea to verified hardware</title>
+  <desc id="desc">Follow the top row to the right, then the bottom row to the left. Requirements, parts, schematic, simulation, layout, design review, manufacturing and prototype tests are the current steps. The proposed review pauses after parts and design review are examples, not current automation.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #455e60 }
+    .name { font-size: 22px; font-weight: bold; fill: #173537 }
+    .number { font-size: 19px; font-weight: bold; fill: white }
+    .art { fill: none; stroke: #096e65; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#096e65"/>
+    </marker>
+    <g id="stop">
+      <circle r="16" fill="#fff0dc" stroke="#a34c19" stroke-width="2"/>
+      <path d="M-4-7V7M4-7V7" stroke="#a34c19" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="960" height="480" rx="16" fill="#f8f9f5"/>
+  <text x="32" y="42" style="font-size:26px;font-weight:bold;fill:#173537">From an idea to verified hardware</text>
+  <path d="M32 60H928M32 416H928" stroke="#c4d5cf" stroke-width="1.5"/>
+  <g fill="none" stroke="#096e65" stroke-width="3" marker-end="url(#tip)">
+    <path d="M146 152H319"/><path d="M376 152H549"/><path d="M606 152H779"/>
+    <path d="M836 152H893Q918 152 918 177V303Q918 328 893 328H840"/>
+    <path d="M784 328H611"/><path d="M554 328H381"/><path d="M324 328H151"/>
+  </g>
+  <use href="#stop" x="465" y="152"/><use href="#stop" x="465" y="328"/>
+  <g class="art">
+    <g transform="translate(120 99)">
+      <rect x="-17" y="-19" width="34" height="41" rx="3"/>
+      <rect x="-8" y="-23" width="16" height="8" rx="2" fill="#f8f9f5"/>
+      <path d="m-10-5 3 3 5-6M4-5h6M-10 7l3 3 5-6M4 7h6"/>
+    </g>
+    <g transform="translate(350 99)">
+      <rect x="-16" y="-16" width="32" height="32" rx="3" fill="#d9ede7"/>
+      <path d="M-10-22v6M0-22v6M10-22v6M-10 16v6M0 16v6M10 16v6M-22-10h6M-22 0h6M-22 10h6M16-10h6M16 0h6M16 10h6"/>
+      <circle cx="-8" cy="-8" r="2" fill="#096e65"/>
+    </g>
+    <g transform="translate(580 99)">
+      <path d="M-24-14h12l4-6 8 12 8-12 4 6h10V1M12 1h20M12 8h20M22 8v11h-46"/>
+      <circle cx="-24" cy="-14" r="3" fill="#f8f9f5"/><circle cx="-24" cy="19" r="3" fill="#f8f9f5"/>
+    </g>
+    <g transform="translate(810 99)">
+      <path d="M-26-21v42h54M-20 11h7c5 0 3-30 10-30s4 16 12 16h17"/>
+      <path d="M-20-3H26" stroke-dasharray="3 5" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(810 275)">
+      <rect x="-23" y="-20" width="46" height="40" rx="4"/>
+      <path d="M-22-10h14L5 3h7M-22 0h10L-1 11h12M-1-19v5l6 6h17"/>
+      <circle cx="15" cy="3" r="3"/><circle cx="14" cy="11" r="3"/>
+    </g>
+    <g transform="translate(580 275)">
+      <circle cx="-4" cy="-4" r="17"/><path d="M9 9l13 13M-12-4l6 6L5-10"/>
+    </g>
+    <g transform="translate(350 275)">
+      <path d="m-27-9 27-13 27 13L0 4ZM-27 0 0 13 27 0M-27 9 0 22 27 9"/>
+      <ellipse cx="-10" cy="-9" rx="4" ry="2"/><path d="M-3-9H9"/>
+    </g>
+    <g transform="translate(120 275)">
+      <rect x="-25" y="-20" width="50" height="34" rx="4"/>
+      <path d="M-19-2h8l5-12L2 7 8-2h10M-8 14v7M8 14v7M-15 21h30"/>
+    </g>
+  </g>
+  <g fill="#096e65">
+    <circle cx="120" cy="152" r="23"/><circle cx="350" cy="152" r="23"/>
+    <circle cx="580" cy="152" r="23"/><circle cx="810" cy="152" r="23"/>
+    <circle cx="810" cy="328" r="23"/><circle cx="580" cy="328" r="23"/>
+    <circle cx="350" cy="328" r="23"/><circle cx="120" cy="328" r="23"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="number" x="120" y="159">01</text><text class="number" x="350" y="159">02</text>
+    <text class="number" x="580" y="159">03</text><text class="number" x="810" y="159">04</text>
+    <text class="number" x="810" y="335">05</text><text class="number" x="580" y="335">06</text>
+    <text class="number" x="350" y="335">07</text><text class="number" x="120" y="335">08</text>
+    <text class="name" x="120" y="201">Requirements</text><text x="120" y="226">Set testable limits</text>
+    <text class="name" x="350" y="201">Parts</text><text x="350" y="226">Check datasheets</text>
+    <text class="name" x="580" y="201">Schematic</text><text x="580" y="226">Trace each connection</text>
+    <text class="name" x="810" y="201">Simulation</text><text x="810" y="226">Compare predictions</text>
+    <text class="name" x="810" y="377">Layout</text><text x="810" y="402">Route and check fit</text>
+    <text class="name" x="580" y="377">Design review</text><text x="580" y="402">Revisit the limits</text>
+    <text class="name" x="350" y="377">Manufacturing</text><text x="350" y="402">Verify exports</text>
+    <text class="name" x="120" y="377">Prototype tests</text><text x="120" y="402">Measure the board</text>
+  </g>
+  <use href="#stop" x="50" y="447"/>
+  <text x="80" y="454" style="fill:#8e4117;font-weight:bold">Proposed review stops</text>
+  <text x="300" y="454">Examples only. A review could also happen within a step.</text>
+</svg>

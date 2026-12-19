@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="548" viewBox="0 0 960 548" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed approval rule: one result, one decision</title>
+  <desc id="desc">Stop even within a phase. Show the evidence, uncertainty and next step. Only explicit OK permits that step. Edits require review again, rejection does not advance, pause saves the review, and a technical answer is not approval. Safety, required checks and separate external permissions still apply.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #334f51 }
+    .label { font-weight: bold; fill: #173537; font-size: 21px }
+    .key { font-weight: bold; fill: #09675f }
+  </style>
+  <rect width="960" height="548" rx="16" fill="#f8f9f5"/>
+  <text x="32" y="45" style="font-size:26px;font-weight:bold;fill:#173537">One result, one decision</text>
+  <text x="928" y="43" text-anchor="end" style="font-weight:bold;fill:#904317">PROPOSED REVIEW</text>
+  <path d="M32 78H337L378 119V408H32Z" fill="white" stroke="#b7ccc6" stroke-width="2"/>
+  <path d="M337 78v41h41" fill="#deeee8" stroke="#b7ccc6" stroke-width="2"/>
+  <text class="label" x="54" y="117">Regulator loss: 0.17 W</text>
+  <text class="key" x="54" y="161">Evidence</text>
+  <text x="54" y="188">Estimate at a 100 mA load.</text>
+  <text class="key" x="54" y="227">Uncertainty</text>
+  <text x="54" y="254">The board’s copper area may</text>
+  <text x="54" y="278">differ from the datasheet.</text>
+  <text class="key" x="54" y="317">Proposed next step</text>
+  <text x="54" y="344">Check thermal assumptions.</text>
+  <path d="M32 366H378V408H32Z" fill="#fff0dc"/>
+  <path d="M55 379v16M63 379v16" stroke="#904317" stroke-width="4"/>
+  <text x="82" y="393" style="font-weight:bold;fill:#904317">Stop here, even mid-phase.</text>
+  <g fill="none" stroke="#77958f" stroke-width="2.5">
+    <path d="M378 243H423M423 102V386"/>
+    <path d="M423 102h28M423 173h28M423 244h28M423 315h28M423 386h28"/>
+    <g fill="#f8f9f5">
+      <circle cx="451" cy="173" r="5"/><circle cx="451" cy="244" r="5"/>
+      <circle cx="451" cy="315" r="5"/><circle cx="451" cy="386" r="5"/>
+    </g>
+  </g>
+  <path d="M423 102h27" stroke="#096e65" stroke-width="3"/>
+  <path d="M445 95l14 7-14 7Z" fill="#096e65"/>
+  <rect x="472" y="71" width="456" height="64" rx="8" fill="#deeee8"/>
+  <text x="488" y="97" style="font-size:21px;font-weight:bold;fill:#09675f">Explicit OK</text>
+  <text x="488" y="121">Do only the proposed next step.</text>
+  <text class="label" x="488" y="168">Request an edit</text>
+  <text x="488" y="193">Revise the result and show it again.</text>
+  <text class="label" x="488" y="239">Reject</text>
+  <text x="488" y="264">Do not advance.</text>
+  <text class="label" x="488" y="310">Pause</text>
+  <text x="488" y="335">Save this review. Resume it later.</text>
+  <text class="label" x="488" y="381">Answer a technical question</text>
+  <text x="488" y="406">Add the information. Still wait for approval.</text>
+  <path d="M32 438H928" stroke="#c3d4ce" stroke-width="1.5"/>
+  <text class="label" x="32" y="477">An OK never bypasses safety limits or missing checks.</text>
+  <text x="32" y="512">Release, sending files, ordering and assembly each need separate permission.</text>
+</svg>
