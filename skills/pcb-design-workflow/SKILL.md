@@ -5,12 +5,14 @@ description: Begleite ein PCB-Projekt von der Idee bis zum geprüften Prototyp u
 
 # PCB-Design von A bis Z
 
-Arbeite mit dem Nutzer an einer konkreten Platine. Die Bauteilauswahl ist **Phase 02**, nicht das Ende des Auftrags. Erkläre Entscheidungen in einfacher Sprache. Bei einem Gesamtauftrag erledige alle möglichen Schritte, bis eine echte Entscheidung, ein fehlender Eingang oder eine Sicherheitsgrenze den nächsten Schritt blockiert. Bei einem Teilauftrag bleibe im angefragten Umfang.
+Lies bei vollständiger Installation zuerst [Review und Wiedereinstieg](../board-meeting/review.md) und verwende [board-meeting](../board-meeting/SKILL.md) für die Auswahl des aktuellen Schritts. Erkläre Entscheidungen in einfacher Sprache. Bei einem Teilauftrag bleibe im angefragten Umfang. Die Phasen unten sind eine Referenz, keine automatisch abzuarbeitende Liste.
+
+**STOPP nach jedem prüfbaren Ergebnis, auch innerhalb einer Phase.** Auch bei Einzelinstallation: Notiere in `Projekt.md` Stand, Vorlagen-ID, Ergebnis, Beleg und Pfad, Unsicherheit, Entscheidung und genau einen vorgeschlagenen Schritt. Zeige die Vorlage und warte. Nur ausdrückliche Zustimmung zur aktuellen Vorlage erlaubt genau diesen Schritt. Sachantwort, Prüfstatus `OK`, Schweigen, Pause, Ablehnung oder alte Zustimmung erlauben kein Weiterarbeiten. Bei „OK, aber …“ nur korrigieren und neu vorlegen. Beim Wiedereinstieg offene Vorlage zuerst zeigen. Sicherheit und Pflichtnachweise bleiben verbindlich.
 
 ## Start und Wiedereinstieg
 
-1. Suche im freigegebenen Projekt nach bestehender Revision, Bestückungsvariante, Vorgaben, EDA-Quellen und Prüfberichten. Trenne verschiedene Stände. Bei einer Erklärungsfrage nichts anlegen. Bei einem bestehenden Projekt am frühesten ungeklärten Punkt ansetzen, nicht von vorne beginnen.
-2. Kläre nur entscheidende Lücken: gewünschte Funktion, Energiequelle und Lasten, Umgebung, Anschlüsse, Einbauraum, Stückzahl, Termin, Budget und KiCad oder Altium. Kennzeichne Annahmen. Bevor du konkrete Anschluss- oder Messanweisungen gibst, lies die Sicherheitsgrenzen in **Praxis.md**.
+1. Suche im freigegebenen Projekt nach bestehender Revision, Bestückungsvariante, Vorgaben, EDA-Quellen und Prüfberichten. Trenne verschiedene Stände. Bei einer Erklärungsfrage nichts anlegen. Bei einem bestehenden Projekt ohne Review-Verlauf zuerst Stand und früheste relevante Lücke vorlegen.
+2. Recherchiere verfügbare Fakten selbst. Kläre nur entscheidende Lücken der aktuellen Entscheidung in kleinen Fragerunden. Empfehle eine Lösung mit Grund. Kennzeichne Annahmen, setze keine Sicherheitswerte voraus. Bevor du konkrete Anschluss- oder Messanweisungen gibst, lies die Sicherheitsgrenzen in **Praxis.md**.
 3. Lege pro Revision und Variante eine neue Mappe an, z. B. `PCB\A_Standard`. Führe `python "<Skill-Ordner>\projekt.py" neu "<neue Mappe>" --eda KiCad` aus. Erlaubt sind auch `Altium` und `Offen`. Nie in das Originalprojekt hinein neu initialisieren. Für eine vorhandene Mappe nutze `python "<Skill-Ordner>\projekt.py" status "<Mappe>"`. Ohne Python nutze dieselben Ordner und Prüfregeln aus `projekt.py` manuell und benenne diese Einschränkung.
 4. Pflege `Projekt.md` (Anforderungen, Annahmen, Änderungsverlauf), `Pruefplan.csv` (Aufgaben und Nachweise) und `Messwerte.csv` selbst. Der Nutzer soll keine Vorlagen von Hand abschreiben müssen. Ein leerer Ordner ist kein Arbeitsergebnis.
 
@@ -18,11 +20,11 @@ Arbeite mit dem Nutzer an einer konkreten Platine. Die Bauteilauswahl ist **Phas
 
 ### 01 · Anforderungen und Konzept
 
-Übersetze jede Muss-Anforderung in eine ID, einen Sollwert mit Einheit und Toleranz, Betriebsbedingungen und einen Abnahmetest. Zeichne ein Blockdiagramm. Erstelle eine Schnittstellenliste und ein Leistungsbudget für Normalbetrieb, Start und Spitzenlast. Prüfe Gehäuse, Steckerpositionen, Fertigerregeln und Risiken. Ergebnis in `01_Konzept`: Spezifikation, Blockbild, Strompfade und Teststrategie. Bei Widersprüchen Entscheidung einholen, bevor du darauf aufbaust.
+Fünf getrennte Vorlagen in `01_Konzept`, jeweils mit **STOPP**: (a) Zweck und Funktionen, (b) Blackbox mit Ein-/Ausgängen und Versorgung, (c) Alternativen und begründete Empfehlung einer möglichst einfachen bewährten Lösung, (d) Blockbild mit Schnittstellen und Strompfaden, (e) prüfbare Spezifikation samt Prüfplan. Pro Muss-ID Sollwert, Einheit, Toleranz, Betriebsbedingungen und Abnahmetest festhalten. Berücksichtige Start und Spitzenlast, Gehäuse, Steckerpositionen, Fertigerregeln und Risiken. Erst einzelne Blöcke prüfen, danach integrieren.
 
 ### 02 · Bauteile und Datenblätter
 
-Nutze `pcb-bauteilauswahl` mit dem Ausgabeordner `02_Bauteile` der aktuellen Mappe. Falls nötig lies die benachbarte Datei `..\pcb-bauteilauswahl\SKILL.md`. Fehlt das Modul, führe die Recherche mit den verfügbaren Mitteln aus: exakte Herstellerteilenummer, Gehäuse, Originaldatenblatt mit Revision, technische Reserven und Zuverlässigkeit, Lebenszyklus, autorisierte Lieferquellen, verfügbare Menge und Preisstaffeln zum Bedarf. Lege je Typ die Herstellerlinks, erlaubte PDFs und pro Los einen datierten Vergleich ab. Benenne Beleglücken und Alternativen. **Danach weiter mit 03.** Gleiche die vorläufige Liste nach Schaltplan und Layout erneut mit der realen Bestückung ab.
+Nutze [pcb-bauteilauswahl](../pcb-bauteilauswahl/SKILL.md) mit dem Ausgabeordner `02_Bauteile` der aktuellen Mappe. Fehlt das Modul, führe die Recherche mit den verfügbaren Mitteln aus: exakte Herstellerteilenummer, Gehäuse, Originaldatenblatt mit Revision, technische Reserven und Zuverlässigkeit, Lebenszyklus, autorisierte Lieferquellen, verfügbare Menge und Preisstaffeln zum Bedarf. Lege je Typ die Herstellerlinks, erlaubte PDFs und pro Los einen datierten Vergleich ab. Benenne Beleglücken und Alternativen. **STOPP vor 03.** Plane den erneuten Abgleich mit der realen Bestückung nach Schaltplan und Layout ein.
 
 ### 03 · Schaltung und Schaltplan
 

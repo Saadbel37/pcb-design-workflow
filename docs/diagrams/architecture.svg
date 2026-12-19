@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="724" viewBox="0 0 960 724" role="img" aria-labelledby="title desc">
-  <title id="title">Board Meeting: proposed system architecture</title>
+  <title id="title">Board Meeting: coordinator, specialists and shared references</title>
   <desc id="desc">The board-meeting coordinator selects from eleven specialists, including paper-trace throughout. Five reference modules are shared. Two mechanisms are mandatory: circuit-breaker for approval and design-diary for decisions and revision history.</desc>
   <style>
     text { font: 18px Arial, sans-serif; fill: #455e60 }
@@ -15,7 +15,7 @@
   </g>
   <text x="170" y="71" style="font-size:30px;font-weight:bold;fill:white">board-meeting</text>
   <text x="170" y="103" style="fill:#e0f2ec;font-size:20px">Selects the specialists for one decision and brings the result to you.</text>
-  <text x="899" y="68" text-anchor="end" style="fill:#a2e4cf;letter-spacing:2px;font-weight:bold">PROPOSAL</text>
+  <text x="899" y="68" text-anchor="end" style="fill:#a2e4cf;letter-spacing:2px;font-weight:bold">COORDINATOR</text>
   <g fill="none" stroke="#618b82" stroke-width="2.5">
     <path d="M248 130v48M698 130v48M914 130v19l28 28v265l-28 28"/>
     <g fill="#f8f9f5"><circle cx="248" cy="178" r="5"/><circle cx="698" cy="178" r="5"/><circle cx="914" cy="470" r="5"/></g>

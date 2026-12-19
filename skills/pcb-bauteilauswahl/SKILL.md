@@ -7,6 +7,10 @@ description: Bauteile für KiCad und Altium recherchieren und dokumentieren. Fü
 
 Erkläre die Entscheidung in einfacher Sprache. Für jede konkrete Auswahl oder Aktualisierung gehört eine Bauteilmappe zum Ergebnis. Bei reinen Erklärungsfragen nichts anlegen. Eine Empfehlung ist weder eine Freigabe noch eine Bestellung.
 
+Lies zuerst [Review und Wiedereinstieg](../board-meeting/review.md), wenn mitinstalliert. Im Gesamtworkflow entscheidet nur die koordinierende Stelle über die Vorlage, der Nutzer über den nächsten Schritt. Bei Einzelinstallation ohne dieses Modul führe `Bauteile/Review.md` mit Projekt, Revision/Variante, Vorlagen-ID, Ergebnis, Beleg, Unsicherheit, Entscheidung und einzigem nächsten Schritt. Beim Wiedereinstieg offene Vorlage zuerst zeigen. Recherchiere verfügbare Fakten selbst, frage in kleinen Runden und lasse ungeklärte Sicherheitsgrenzen offen.
+
+**STOPP nach jedem prüfbaren Ergebnis.** Nur ausdrückliche Zustimmung des Nutzers zur aktuellen Vorlage erlaubt genau den genannten Schritt. Sachantwort, Prüfstatus `OK`, Pause, Ablehnung, Schweigen und alte Zustimmung erlauben keinen Fortschritt. Bei Änderungswunsch, auch „OK, aber …“, nur korrigieren und erneut vorlegen. Fehlende Nachweise bleiben offen.
+
 ## 1. Bedarf festlegen
 
 - Nutze zuerst die vorliegenden Angaben. Kläre nur entscheidende Lücken: Funktion, elektrische und mechanische Grenzen, Einsatztemperatur, Lebensdauer oder geforderte Qualifikation, Zahl der Platinen, Reserve, Lieferland, Währung, Bedarfstermin und Budget. Trenne Muss-Kriterien von Wünschen. Wenn nur die Lieferdaten fehlen, arbeite technisch weiter.
@@ -38,4 +42,4 @@ Nenne pro Funktion die begründete Empfehlung, die beste belegte Alternative und
 4. Ergebnis: `Auswahl.md` mit Entscheidung und anklickbaren Quellen, `Angebote.csv` für den Händlervergleich, `Datenblaetter\<Hersteller>_<MPN>\Links.md` je Typ. Sichere zusätzlich erlaubte, verifizierte Original-PDFs mit Dokumentnummer und Revision im jeweiligen Unterordner, sofern verfügbar. Prüfe PDF-Inhalt und MPN, erhalte den Herstellerlink. Wenn keine lokale Kopie möglich ist, benenne das ausdrücklich. Keine fremden PDFs weiterveröffentlichen oder Zugriffssperren umgehen.
 5. Vergleiche das Ergebnis mit den Eingaben: alle bestückten Referenzen berücksichtigt oder als offen genannt, keine doppelte Zählung von Alternativen, Links passend, Mengen und Preisstaffeln plausibel. Öffne die erzeugte Übersicht. Bei einer Aktualisierung die Änderung zum letzten Stand erklären, Preise und Bestand neu abrufen und nur weiterhin gültige Nachweise übernehmen.
 
-Bei einem Einzelauftrag antworte kurz mit Empfehlung oder Blocker, wichtigstem Grund, Stand und Pfad zur Übersicht. Im Gesamtworkflow übergib diese Angaben und die geprüften MPN an Phase 03. Ohne konkrete Bauteile oder Projektvorgaben keine echte Einkaufsentscheidung erfinden.
+Lege Empfehlung oder Blocker mit Beleg, offenen Punkten, Stand, geprüften MPN, Pfad zur Übersicht und einem vorgeschlagenen nächsten Schritt vor. Warte auch im Gesamtworkflow vor Phase 03. Ohne konkrete Bauteile oder Projektvorgaben keine echte Einkaufsentscheidung erfinden. Freigabe, Versand, Bestellung und Bestückung erfordern jeweils eine eigene ausdrückliche Entscheidung.

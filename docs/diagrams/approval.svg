@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="548" viewBox="0 0 960 548" role="img" aria-labelledby="title desc">
-  <title id="title">Proposed approval rule: one result, one decision</title>
+  <title id="title">Review rule: one result, one decision</title>
   <desc id="desc">Stop even within a phase. Show the evidence, uncertainty and next step. Only explicit OK permits that step. Edits require review again, rejection does not advance, pause saves the review, and a technical answer is not approval. Safety, required checks and separate external permissions still apply.</desc>
   <style>
     text { font: 18px Arial, sans-serif; fill: #334f51 }
@@ -8,7 +8,7 @@
   </style>
   <rect width="960" height="548" rx="16" fill="#f8f9f5"/>
   <text x="32" y="45" style="font-size:26px;font-weight:bold;fill:#173537">One result, one decision</text>
-  <text x="928" y="43" text-anchor="end" style="font-weight:bold;fill:#904317">PROPOSED REVIEW</text>
+  <text x="928" y="43" text-anchor="end" style="font-weight:bold;fill:#904317">REVIEW REQUIRED</text>
   <path d="M32 78H337L378 119V408H32Z" fill="white" stroke="#b7ccc6" stroke-width="2"/>
   <path d="M337 78v41h41" fill="#deeee8" stroke="#b7ccc6" stroke-width="2"/>
   <text class="label" x="54" y="117">Regulator loss: 0.17 W</text>

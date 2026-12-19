@@ -1,5 +1,7 @@
 import csv
 import io
+import json
+import re
 import runpy
 import tempfile
 import unittest
@@ -11,6 +13,85 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
 projekt = runpy.run_path(str(SKILLS / "pcb-design-workflow" / "projekt.py"))
 bauteile = runpy.run_path(str(SKILLS / "pcb-bauteilauswahl" / "mappe.py"))
+record = runpy.run_path(str(SKILLS / "board-meeting" / "review.py"))["record"]
+
+
+class ReviewTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name) / "A Standard"
+        projekt["neu"](self.folder, "Altium")
+        self.scope = "Sensor A Standard"
+        self.proposal = ("03", "PWR-01: 0,17 W", "Kupferfläche offen", "Kupferfläche prüfen")
+        self.review = record(self.folder, self.scope, "present", *self.proposal)
+
+    def test_pause_and_resume_retain_the_pending_step(self):
+        key = self.review["id"]
+        record(self.folder, self.scope, "note", key, "Zwei Lagen, ERC OK")
+        with self.assertRaises(ValueError):
+            record(self.folder, self.scope, "present", *self.proposal)
+        record(self.folder, self.scope, "pause", key, "Später")
+        with self.assertRaises(ValueError):
+            record(self.folder, self.scope, "approve", key, "OK")
+        self.assertEqual(record(self.folder, self.scope, "show")["state"], "paused")
+        record(self.folder, self.scope, "resume", key, "Erneut vorlegen")
+        pending = record(self.folder, self.scope, "show")
+        self.assertEqual(pending["state"], "pending")
+        self.assertEqual(pending["step"], self.proposal[-1])
+        self.assertEqual(pending["id"], key)
+
+    def test_edit_requires_fresh_approval_and_preserves_original(self):
+        old = self.review["id"]
+        record(self.folder, self.scope, "edit", old, "OK, aber mit 200 mA")
+        with self.assertRaises(ValueError):
+            record(self.folder, self.scope, "approve", old, "OK")
+        new = record(self.folder, self.scope, "present", "03", "PWR-01: 0,34 W", *self.proposal[2:])
+        for scope, key in [(self.scope, old), ("Sensor B Standard", new["id"]), ("Sensor A Mini", new["id"])]:
+            with self.subTest(scope=scope, key=key), self.assertRaises(ValueError):
+                record(self.folder, scope, "approve", key, "OK")
+        approved = record(self.folder, self.scope, "approve", new["id"], "OK, Kupferfläche prüfen")
+        self.assertEqual(approved["step"], self.proposal[-1])
+        with self.assertRaises(ValueError):
+            record(self.folder, self.scope, "approve", new["id"], "OK")
+        log = (self.folder / "Review.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(json.loads(log[0]), self.review)
+        self.assertEqual([json.loads(line)["state"] for line in log],
+                         ["pending", "editing", "pending", "approved"])
+
+    def test_rejection_and_incomplete_log_block_approval(self):
+        key = self.review["id"]
+        record(self.folder, self.scope, "reject", key, "Entwurf verwerfen")
+        with self.assertRaises(ValueError):
+            record(self.folder, self.scope, "approve", key, "OK")
+        path = self.folder / "Review.jsonl"
+        with path.open("a", encoding="utf-8") as log:
+            log.write('{"scope": "Sensor A Standard"')
+        before = path.read_bytes()
+        with self.assertRaises(ValueError):
+            record(self.folder, self.scope, "present", *self.proposal)
+        self.assertEqual(path.read_bytes(), before)
+
+
+class SkillPackageTest(unittest.TestCase):
+    def test_discovery_and_relative_dependencies(self):
+        coordinator = SKILLS / "board-meeting"
+        router = (coordinator / "SKILL.md").read_text(encoding="utf-8")
+        specialists = set(re.findall(r"\(\.\./([a-z-]+)/SKILL\.md\)", router))
+        self.assertEqual(len(specialists), 11)
+        commands = specialists | {"board-meeting", "pcb-design-workflow", "pcb-bauteilauswahl"}
+        self.assertEqual({p.parent.name for p in SKILLS.rglob("SKILL.md")}, commands)
+        for name in commands:
+            with self.subTest(name=name):
+                text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+                self.assertTrue(text.startswith(f"---\nname: {name}\ndescription: "))
+                self.assertIn("review.md)", text)
+        for document in SKILLS.rglob("*.md"):
+            for target in re.findall(r"\]\(([^)#]+)", document.read_text(encoding="utf-8")):
+                if target.startswith("https://"):
+                    continue
+                path = (document.parent / target).resolve()
+                self.assertTrue(path.is_relative_to(SKILLS) and path.is_file(), (document, target))
 
 
 class WorkflowTest(unittest.TestCase):

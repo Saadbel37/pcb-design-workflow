@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
   <title id="title">From an idea to verified hardware</title>
-  <desc id="desc">Follow the top row to the right, then the bottom row to the left. Requirements, parts, schematic, simulation, layout, design review, manufacturing and prototype tests are the current steps. The proposed review pauses after parts and design review are examples, not current automation.</desc>
+  <desc id="desc">Follow the top row to the right, then the bottom row to the left. Requirements, parts, schematic, simulation, layout, design review, manufacturing and prototype tests. Two example pauses are marked. Each result needs a review, even within a step.</desc>
   <style>
     text { font: 18px Arial, sans-serif; fill: #455e60 }
     .name { font-size: 22px; font-weight: bold; fill: #173537 }
@@ -82,6 +82,6 @@
     <text class="name" x="120" y="377">Prototype tests</text><text x="120" y="402">Measure the board</text>
   </g>
   <use href="#stop" x="50" y="447"/>
-  <text x="80" y="454" style="fill:#8e4117;font-weight:bold">Proposed review stops</text>
-  <text x="300" y="454">Examples only. A review could also happen within a step.</text>
+  <text x="80" y="454" style="fill:#8e4117;font-weight:bold">Example review stops</text>
+  <text x="300" y="454">Stop after every reviewable result, even within a step.</text>
 </svg>

@@ -1,26 +1,32 @@
-# Board Meeting: a proposed review process
+# Board Meeting: one result, one decision
 
-**Design proposal only.** Today you can [install two skills](../README.md#start-with-copilot): one for the [eight-step workflow](../README.md#follow-the-eight-steps) and one for part selection. The names in the diagram below describe proposed roles, not commands. The example follows one decision: which regulator to use on a temperature sensor board.
+[Install all 14 Copilot skills](../README.md#start-with-copilot) together. Start with `/board-meeting`, call a specialist directly or keep using `/pcb-design-workflow` and `/pcb-bauteilauswahl`. The same review rule applies to each entry. You can work in English or German.
 
 ## Who does what
 
-The coordinator, `board-meeting`, would ask only the specialists needed for the current decision. Several could contribute to the same step. One specialist, `paper-trace`, would keep the formal documentation up to date across all eight steps.
+The [coordinator](../skills/board-meeting/SKILL.md) selects only the instructions needed for the current decision. These are native skills, not separate services or eleven agents running in parallel. `/paper-trace` keeps engineering records up to date across all eight phases.
 
 ![The coordinator connects 11 specialists to five shared references. Two built-in mechanisms stop work for approval and record decisions and revisions.](diagrams/architecture.svg)
 
 *The specialists divide the work, not the timeline. For example, part selection and layout can both use the same thermal checks.*
 
-| Work | Proposed specialists |
+| Specialist | Example of one result |
 | --- | --- |
-| Define the board | `grill-the-spec` turns needs into testable requirements. `block-builder` maps the circuit blocks and interfaces. |
-| Design the circuit | `part-scout` compares parts. `ohms-lawyer` calculates limits. `net-detective` checks the schematic and connections. |
-| Predict and inspect | `spice-lab` runs simulations. `route-master` handles layout. `board-patrol` reviews the design against the requirements. |
-| Prepare and verify | `fab-ready` checks manufacturing files. `reality-check` compares prototype measurements with the targets. |
-| Document every step | `paper-trace` links requirements, sources and reports to the relevant revision. |
+| [`/grill-the-spec`](../skills/grill-the-spec/SKILL.md) | A measurable requirement and its acceptance test |
+| [`/block-builder`](../skills/block-builder/SKILL.md) | A comparison of architectures or the selected block diagram |
+| [`/part-scout`](../skills/part-scout/SKILL.md) | A documented part recommendation with alternatives |
+| [`/ohms-lawyer`](../skills/ohms-lawyer/SKILL.md) | A worst-case calculation with margins |
+| [`/net-detective`](../skills/net-detective/SKILL.md) | A pin-to-connector trace or an electrical rules report |
+| [`/spice-lab`](../skills/spice-lab/SKILL.md) | A simulation compared with a prediction |
+| [`/route-master`](../skills/route-master/SKILL.md) | A layout, return path or enclosure fit check |
+| [`/board-patrol`](../skills/board-patrol/SKILL.md) | Findings against the original requirements |
+| [`/fab-ready`](../skills/fab-ready/SKILL.md) | A checked manufacturing or assembly export |
+| [`/reality-check`](../skills/reality-check/SKILL.md) | A safe test plan or a measurement compared with its target |
+| [`/paper-trace`](../skills/paper-trace/SKILL.md) | A revision-specific report linking requirements, decisions and evidence |
 
-The five shared references cover power budgets (`watt-budget`), thermal limits (`keep-it-cool`), grounding and return paths (`ground-control`), failure cases (`murphys-law`) and evidence checks (`trust-but-verify`).
+Five shared references ship **inside** the coordinator, not as additional commands: [watt-budget](../skills/board-meeting/references/watt-budget.md) for power, [keep-it-cool](../skills/board-meeting/references/keep-it-cool.md) for temperature, [ground-control](../skills/board-meeting/references/ground-control.md) for return paths, [murphys-law](../skills/board-meeting/references/murphys-law.md) for failures and [trust-but-verify](../skills/board-meeting/references/trust-but-verify.md) for evidence.
 
-Two mechanisms would always apply. `circuit-breaker` stops work for a decision. `design-diary` records the decision, revision and pending work so a later session can resume at the right point.
+Two [mandatory mechanisms](../skills/board-meeting/review.md) govern the work. `circuit-breaker` stops for a decision. `design-diary` records the revision, variant, review ID, decision and pending step. For a new board, the [first five reviews](guide.md#1-decide-what-the-board-must-do) separate the goal, external interfaces, alternatives, block diagram and acceptance plan.
 
 ## One part, two checks
 
@@ -30,22 +36,22 @@ Suppose a linear regulator supplies **3.3 V** from **5 V** at **100 mA**. Ignori
 
 *The proposed next step is to check the thermal assumptions, not to accept or buy the regulator.*
 
-`part-scout` would record the exact part number, package and manufacturer’s datasheet revision. `ohms-lawyer` would use the two references to check losses and temperature rise. If the datasheet assumes more copper than the board provides, `paper-trace` would flag the difference, link the source and leave the thermal check open.
-
-With today's skills, ask `pcb-bauteilauswahl` for the [part comparison](guide.md#2-choose-parts-that-fit-the-job). Use `pcb-design-workflow` to follow up on the electrical and layout checks.
+Use `/part-scout` for the [part comparison](guide.md#2-choose-parts-that-fit-the-job). Once the loss calculation is the agreed task, `/ohms-lawyer` uses the selected package and datasheet to estimate the loss. `/paper-trace` records the calculation separately from any simulation or measurement. The thermal check stays open until the board conditions are known and the check is authorized.
 
 ## What your answer authorizes
 
-The coordinator would stop after **one reviewable result**, even in the middle of a phase. It would show the evidence, the uncertainty and one proposed next step. You could then decide what happens to that result.
+Copilot stops after **one reviewable result**, even in the middle of a phase. It shows the revision, result, evidence, file location where applicable, uncertainty and one proposed next step.
 
 ![Only an explicit OK permits the named next step. Edits return for review, rejection stops progress, pause saves the review, and a technical answer leaves approval pending.](diagrams/approval.svg)
 
 *“The board has two layers” supplies information. “OK, check the thermal assumptions” authorizes just that check.*
 
-An edit requires a fresh review. If you pause, the saved review stays pending when you return. If you reject the result, work does not advance. A technical answer is never approval, and a check marked `OK` in a file is not your permission to act.
+“OK, but use a different package” requests an edit and a fresh review, not the thermal check. Rejection stops work. Silence, a technical answer or a check marked `OK` in a file cannot authorize a step. After a pause you see the same pending result again.
 
 **An OK cannot waive safety limits or missing checks.** Releasing a design, sending files to a recipient, ordering parts and authorizing assembly each require a separate decision. Approving one does not approve the others.
 
 ## What carries forward
 
-The proposed roles would use the [same evidence trail](guide.md#trace-a-requirement-through-the-project) as the current workflow. If you change the regulator, preserve the original revision and [reopen the affected checks](guide.md#when-the-design-changes). A decision about the old package does not approve a different one.
+The [evidence trail](guide.md#trace-a-requirement-through-the-project) stays in the existing project formats. The [local review helper](../skills/board-meeting/review.py) appends decisions to `Review.jsonl` in the working folder. It rejects stale IDs, mismatched scopes and invalid transitions. It neither interprets human intent nor executes a step. Copilot must interpret your reply and check the actual files; the log is not a permission system or a safety interlock.
+
+[Resume in the same folder](guide.md#pause-and-resume). If a session ended during an action, verify what actually happened before considering a retry. If you change the regulator, preserve the original revision and [reopen the affected checks](guide.md#when-the-design-changes). Approval of the old package does not cover a different one.
